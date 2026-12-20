@@ -1,0 +1,50 @@
+{
+  "version": "1.0.1a0",
+  "generatedAt": "2026-12-20",
+  "testRunner": "run_all_tests.py",
+  "unitTests": {
+    "total": 147,
+    "failed": 0,
+    "suites": {
+      "AgentExecutor": 9, "AgentPlanner": 15, "CaseLibrary": 16,
+      "GpuPassCostAnalysis": 19, "NativeExportProvider": 24,
+      "ObjectCorrelation": 3, "PerformanceAdvisor": 27,
+      "RenderDocForensics": 11, "UnifiedDiagnostic": 9,
+      "audit/v1_0_1_fixes": 14
+    },
+    "verdict": "all green (offline, no editor)"
+  },
+  "importSmoke": {
+    "modules": 39,
+    "failed": 0,
+    "verdict": "all production modules import cleanly"
+  },
+  "p0FixVerification": [
+    {"id": "P0-1", "name": "config_chain_env", "verdict": "PASS", "level": "UNIT_TEST"},
+    {"id": "P0-1", "name": "config_chain_json", "verdict": "PASS", "level": "UNIT_TEST",
+     "detail": "install.ps1 ueEngineRoot -> taagent_config.json -> _env_candidates -> exporter (env > config priority)"},
+    {"id": "P0-2", "name": "nl_basepass_recognized", "verdict": "PASS", "level": "UNIT_TEST",
+     "detail": "parse_intent('为什么 BasePass 比较重？') -> supported=True domains=['basepass']"},
+    {"id": "P0-2", "name": "nl_foliage_translucency", "verdict": "PASS", "level": "UNIT_TEST"},
+    {"id": "P0-2", "name": "nl_plans_summary_tools", "verdict": "PASS", "level": "UNIT_TEST"},
+    {"id": "P0-3", "name": "cpu_investigation_csv_derived", "verdict": "PASS", "level": "UNIT_TEST",
+     "detail": "source field = csv_derived; no tool re-capture"},
+    {"id": "P0-3", "name": "gpu_investigation_latest_evidence", "verdict": "PASS", "level": "UNIT_TEST",
+     "detail": "prefers evidence['gpu_pass_analysis'] over stale file-loaded pass_analysis"},
+    {"id": "P0-4", "name": "empty_manifest_rejected", "verdict": "PASS", "level": "UNIT_TEST"},
+    {"id": "P0-4", "name": "unregistered_file_rejected", "verdict": "PASS", "level": "UNIT_TEST"},
+    {"id": "P0-4", "name": "tampered_registered_rejected", "verdict": "PASS", "level": "UNIT_TEST"},
+    {"id": "P0-4", "name": "valid_manifest_passes", "verdict": "PASS", "level": "UNIT_TEST"}
+  ],
+  "installAcceptance": {
+    "freshInstall": "PASS (clean env, temp project: plugins/TAAgentTools + ueperfagent + .uproject backup + 5 plugins + MCP config + taagent_config.json)",
+    "disabledPluginReenable": "PASS (ModelContextProtocol Enabled=False -> True)",
+    "configChainEndToEnd": "PASS (installed taagent_config.json ueEngineRoot reaches _env_candidates)",
+    "pipInstall": "PASS (10 data JSON included; import ueperfagent OK)"
+  },
+  "liveVerification": {
+    "fullDiagnosis": "REAL_UE 9/9 complete (pre-rename blank project + renamed code re-run live)",
+    "nlDiagnosis": "REAL_UE run_agent.py COMPLETED/PARTIAL",
+    "note": "source compile BLOCKED (engine missing AutoRTFM/ClangRTFM); NOT faked with prebuilt DLL"
+  }
+}

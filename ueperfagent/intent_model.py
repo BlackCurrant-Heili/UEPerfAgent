@@ -25,6 +25,9 @@ _DOMAIN_KEYWORDS = {
     "object": ("选中", "对象", "actor", "组件", "材质", "选中对象", "选中的"),
     "substrate": ("substrate", "材质系统"),
     "nanite": ("nanite", "虚拟几何"),
+    "basepass": ("basepass", "基底", "不透明", "opaque", "masked", "蒙版", "遮罩", "基底通道"),
+    "foliage": ("植被", "草", "foliage", "grass", "pcg", "花草", "树木"),
+    "translucency": ("半透明", "透明", "translucency", "translucent", "半透"),
 }
 
 # Captures / historical / output signals.

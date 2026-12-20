@@ -1,5 +1,7 @@
 # UEPerfAgent — 只读 Unreal 性能诊断工具
 
+[English](README.md) · [中文](README_CN.md)
+
 UEPerfAgent 是一套**只读**的 Unreal Engine 性能诊断工具链 + 确定性分析 Agent。
 它采集场景结构、CSV/Insights 时序、GPU Pass 成本，运行冻结规则引擎与规则式
 知识库，产出定量诊断与优化建议。**它不是训练出的 AI 模型**——规则引擎是确定性
@@ -24,12 +26,15 @@ UEPerfAgent 是一套**只读**的 Unreal Engine 性能诊断工具链 + 确定�
 
 - **Windows 10/11** + **PowerShell 5.1+**。
 - **Python 3.10+**（仅标准库，无第三方包）。
-- **Unreal Engine 5.x** 编辑器，需可用/启用引擎插件：`ModelContextProtocol`、
-  `AllToolsets`、`ToolsetRegistry`、`RenderDocPlugin`、`PCG`。
+- **Unreal Engine 5.8.1**（唯一实测版本），需可用/启用 MCP 引擎插件：
+  `ModelContextProtocol`、`AllToolsets`、`ToolsetRegistry`、`RenderDocPlugin`、`PCG`。
+  跨版本兼容**不保证**——`ModelContextProtocol`/`ToolsetRegistry` 属 MCP 生态，其他
+  引擎版本可能缺失。
   > **从源码编译插件需要完整引擎构建**：引擎须含 `Engine/Restricted/NotForLicensees`
   >（AutoRTFM/ClangRTFM 工具链）。缺失该受限内容的不完整源码构建无法编译任何 C++ 插件。
 - **Visual Studio 2022**（C++ 游戏开发工作负载，用于编译插件）+ **.NET SDK**。
-- **RenderDoc**（可选）——仅 RenderDoc 取证需要，`renderdoc-mcp` 由你自行提供。
+- **RenderDoc**：`RenderDocPlugin` 引擎插件是 **TAAgentTools 的编译期依赖**（编译总是需要）；
+  外部 **`renderdoc-mcp`** stdio 服务是**可选**（仅运行时、RenderDoc 取证），由你自行安装。
 
 ## 3. 安装
 
@@ -109,7 +114,7 @@ python run_taagent_diagnostic.py --task full_diagnosis --mode replay `
 UEPerfAgent 按现状提供，用于性能诊断。需你自行安装/核验的第三方依赖：
 
 - **Unreal Engine**（Epic）——引擎 + UnrealInsights.exe。
-- **RenderDoc** + **renderdoc-mcp**——可选，用于 RenderDoc 取证，本仓库不分发。
+- **RenderDoc**（编译期插件）+ **renderdoc-mcp**（可选运行时服务）——本仓库不分发。
 - 不捆绑任何第三方 Python 包。
 
 ## 9. 已知限制
@@ -117,4 +122,8 @@ UEPerfAgent 按现状提供，用于性能诊断。需你自行安装/核验的�
 - **对象级 GPU 归因 UNKNOWN**：工具产出的是*结构级*（Pass/类级）候选，不是已验证
   的逐对象 GPU 归因。
 - **GPU 瓶颈不自动验证**（需受控 A/B 实验）。
-- 仅只读：无 Mutation、无 Rollback、无 SavePackage。
+- **只读边界**：UEPerfAgent 的 *Python 工具链*是只读的（无 Mutation/Rollback/SavePackage），
+  **但这不代表 Unreal MCP Server 整体只读**——安装后编辑器 MCP 端点暴露完整工具集注册表
+  （含可写的 `editor_toolset.*`）。只读保证仅适用于 Python Agent 自身的调用白名单。
+- **引擎检测**：**无自动引擎检测**——引擎路径须经 `install.ps1 -EnginePath` 或
+  `TAAGENT_UE_ENGINE_ROOT` 环境变量显式提供。

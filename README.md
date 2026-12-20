@@ -1,5 +1,7 @@
 # UEPerfAgent — Read-Only Unreal Performance Diagnosis
 
+[English](README.md) · [中文](README_CN.md)
+
 UEPerfAgent is a **read-only** Unreal Engine performance-diagnosis toolchain + a
 deterministic analysis agent. It collects scene structure, CSV/Insights timing,
 and GPU pass cost, runs a frozen rule engine and a rule-based knowledge base,
@@ -27,16 +29,21 @@ the knowledge base is an evidence-driven rule table.
 
 - **Windows 10/11** + **PowerShell 5.1+**.
 - **Python 3.10+** (stdlib-only; no third-party packages).
-- **Unreal Engine 5.x** editor, with these engine plugins available/enabled:
-  `ModelContextProtocol`, `AllToolsets`, `ToolsetRegistry`, `RenderDocPlugin`, `PCG`.
+- **Unreal Engine 5.8.1** (the only version validated). Requires the MCP engine
+  plugins: `ModelContextProtocol`, `AllToolsets`, `ToolsetRegistry`,
+  `RenderDocPlugin`, `PCG`. Cross-version compatibility is NOT guaranteed —
+  `ModelContextProtocol`/`ToolsetRegistry` belong to the MCP ecosystem and may
+  be absent from other engine versions.
   > **A complete engine source build is required** to compile the plugin from
   > source: the engine must contain `Engine/Restricted/NotForLicensees`
   > (AutoRTFM/ClangRTFM toolchain). A partial source build that is missing this
   > restricted content cannot compile any C++ plugin.
 - **Visual Studio 2022** with the **C++ game development** workload (to compile
   the plugin). **.NET SDK** (`dotnet`) for UnrealBuildTool.
-- **RenderDoc** (optional) — only needed for RenderDoc forensics; the
-  `renderdoc-mcp` server is a separate tool you provide.
+- **RenderDoc**: the `RenderDocPlugin` engine plugin is a **compile-time
+  dependency** of `TAAgentTools` (it is always required to build). The external
+  **`renderdoc-mcp`** stdio server is **optional** (runtime-only, for RenderDoc
+  forensics) and is a separate tool you install yourself.
 
 ## 3. Install
 
@@ -125,8 +132,8 @@ UEPerfAgent is provided as-is for performance diagnosis. Third-party dependencie
 you must install/verify yourself:
 
 - **Unreal Engine** (Epic) — engine + UnrealInsights.exe.
-- **RenderDoc** + **renderdoc-mcp** — optional, for RenderDoc forensics; not
-  distributed here.
+- **RenderDoc** (compile-time plugin) + **renderdoc-mcp** (optional runtime
+  server) — not distributed here.
 - No third-party Python packages are bundled.
 
 ## 9. Known limitations
@@ -135,7 +142,15 @@ you must install/verify yourself:
   (pass/class-level) candidates, not verified per-object GPU attribution.
 - **Measured GPU bottleneck is not auto-verified** without a controlled A/B
   experiment.
-- Read-only only: no mutation, no rollback, no SavePackage.
+- **Read-only boundary**: the UEPerfAgent *Python toolchain* is read-only (no
+  mutation/rollback/SavePackage). **This does NOT mean the Unreal MCP server is
+  read-only** — once installed, the editor's MCP endpoint exposes the full
+  toolset registry (including writable `editor_toolset.*` tools). The read-only
+  guarantee applies to the Python agent's own call whitelist, not to the MCP
+  server's entire toolset surface.
+- **Engine detection**: there is **no automatic engine detection** — the engine
+  path must be provided via `install.ps1 -EnginePath` or the
+  `TAAGENT_UE_ENGINE_ROOT` environment variable.
 
 See `Saved/UEPerfAgent`-style acceptance docs in the source repo for the full
 acceptance matrix.

@@ -196,8 +196,10 @@ EXPORT_SPECS = (
 )
 
 # Common candidate locations for UnrealInsights.exe, in search order. The
-# caller may override with an explicit path (--exe) or via the
-# TAAGENT_UNREALINSIGHTS_EXE / TAAGENT_UE_ENGINE_ROOT environment variables.
+# caller may override with an explicit path (--exe), via the
+# TAAGENT_UNREALINSIGHTS_EXE / TAAGENT_UE_ENGINE_ROOT environment variables,
+# or via the central taagent_config.json (written by install.ps1 with the
+# user-specified engine root).  Env vars take priority over the config file.
 def _env_candidates():
     cands = []
     exe = os.environ.get("TAAGENT_UNREALINSIGHTS_EXE")
@@ -207,6 +209,17 @@ def _env_candidates():
     if root:
         cands.append(os.path.join(
             root, "Engine", "Binaries", "Win64", "UnrealInsights.exe"))
+    # central config (taagent_config.json, written by install.ps1)
+    try:
+        import taagent_config as _cfg
+        if _cfg.UNREALINSIGHTS_EXE:
+            cands.append(_cfg.UNREALINSIGHTS_EXE)
+        if _cfg.UE_ENGINE_ROOT:
+            cands.append(os.path.join(
+                _cfg.UE_ENGINE_ROOT, "Engine", "Binaries", "Win64",
+                "UnrealInsights.exe"))
+    except Exception:
+        pass
     return tuple(cands)
 
 

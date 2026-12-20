@@ -12,9 +12,9 @@
 
 .PARAMETER EnginePath
   Root of the UE engine installation (the directory containing
-  Engine/Binaries/Win64/UnrealInsights.exe). Optional; if omitted, the engine
-  is auto-detected from the project's EngineAssociation / registry / common
-  install roots.
+  Engine/Binaries/Win64/UnrealInsights.exe). Optional; if omitted, falls back
+  to the TAAGENT_UE_ENGINE_ROOT environment variable. There is NO automatic
+  engine detection - provide the path explicitly or set the env var.
 
 .EXAMPLE
   .\install.ps1 -ProjectPath "G:\MyProjects\BlankProj" -EnginePath "F:\UE_5.5"
@@ -67,12 +67,21 @@ $uprojectObj = Get-Content $uproject.FullName -Raw | ConvertFrom-Json
 if (-not ($uprojectObj.PSObject.Properties.Name -contains "Plugins")) {
     $uprojectObj | Add-Member -MemberType NoteProperty -Name "Plugins" -Value @()
 }
-$existing = @($uprojectObj.Plugins | ForEach-Object { $_.Name })
+# back up the .uproject before any modification (safe re-install)
+$uprojectBackup = "$($uproject.FullName).ueperfagent.bak"
+Copy-Item $uproject.FullName $uprojectBackup -Force
+Write-Host "  uproject backup -> $uprojectBackup"
 $added = @()
 foreach ($p in $requiredPlugins) {
-    if ($existing -notcontains $p) {
+    $existingPlugin = @($uprojectObj.Plugins | Where-Object { $_.Name -eq $p })
+    if ($existingPlugin.Count -eq 0) {
         $uprojectObj.Plugins += [PSCustomObject]@{ Name = $p; Enabled = $true }
         $added += $p
+    } elseif ($existingPlugin[0].Enabled -ne $true) {
+        # a plugin already present but DISABLED is re-enabled (never silently
+        # left disabled, which would break the toolset at runtime)
+        $existingPlugin[0].Enabled = $true
+        $added += "$p (re-enabled)"
     }
 }
 $uprojectObj | ConvertTo-Json -Depth 10 | Set-Content -Path $uproject.FullName -Encoding UTF8

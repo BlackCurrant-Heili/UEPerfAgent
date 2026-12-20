@@ -11,26 +11,26 @@
 |---|---|
 | 根因 | `ModelContextProtocolSettings.bAutoStartServer` 默认 `false`。Srpg 的 `Saved/Config/WindowsEditor/EditorPerProjectUserSettings.ini` 有 `bAutoStartServer=True`（per-project 用户设置），空白项目没有 → MCP HTTP 服务不自动启动 |
 | 修复 | 安装脚本 `install.ps1` 现写入 `Config/DefaultEditorPerProjectUserSettings.ini`：`ServerPortNumber=8000` + `bAutoStartServer=True` |
-| 验证 | 空白项目编辑器重启后 `:8000` 开放，`GetRuntimeCaptureContext` 返回 `projectName=TAAGentTestProj`、`projectPath=...TAAGentTestProj.uproject`（**非 Srpg**） |
+| 验证 | 空白项目编辑器重启后 `:8000` 开放，`GetRuntimeCaptureContext` 返回 `projectName=<TEST_PROJECT>`、`projectPath=...<TEST_PROJECT>.uproject`（**非 Srpg**） |
 
 ## 二、任务二：源码编译阻塞（如实标注）
 
 | 项 | 结论 |
 |---|---|
 | 现象 | 空白项目首次打开时编译 `TAAgentTools` 失败：`DirectoryNotFoundException` → `BuildException: ClangRTFM x64 must be installed` |
-| 根因 | 引擎 `F:\Unreal5.8.1Code\UnrealEngine-release` **缺失 `Engine\Restricted\NotForLicensees\Binaries\Win64\AutoRTFM`**（整个 `Restricted` 目录不存在）；UBT `FindToolChainInstallations` 无条件枚举该目录（AutoRTFM/ClangRTFM 编译器），目录缺失即抛异常 |
+| 根因 | 引擎 `<UE_ENGINE_ROOT>` **缺失 `Engine\Restricted\NotForLicensees\Binaries\Win64\AutoRTFM`**（整个 `Restricted` 目录不存在）；UBT `FindToolChainInstallations` 无条件枚举该目录（AutoRTFM/ClangRTFM 编译器），目录缺失即抛异常 |
 | 判定 | **引擎文件缺失**（受限内容被裁剪），非 UEPerfAgent 配置不一致、非新项目特有构建条件 |
 | 历史对照 | Stage19.3 曾在同引擎成功编译（UBT 命令见 memory），说明当时 `Restricted` 内容存在；当前引擎为不完整源码构建 |
 | 处置 | 遵守「不下载受限内容、不修改引擎核心、不绕过编译验证」——**编译验收保持 BLOCKED**，运行时验收改用兼容预编译 DLL（`UnrealEditor-TAAgentTools.dll`，BuildId 与当前引擎一致） |
 
 ## 三、任务三：空白项目现场验收（8/8 通过）
 
-空白项目 `G:\UnrealProject\TAAGentTestProj`（空关卡 `/Temp/Untitled_1`，现场放置立方体+方向光）。**全部使用新项目现场数据，未用 0828 历史证据。**
+空白项目 `<TEST_PROJECT>`（空关卡 `/Temp/Untitled_1`，现场放置立方体+方向光）。**全部使用新项目现场数据，未用 0828 历史证据。**
 
 | # | 验收项 | 结果 |
 |---|---|---|
 | 1 | MCP 工具发现与调用 | ✅ `list_toolsets` 返回全部 8 个 TAAgentTools 工具集；`GetRuntimeCaptureContext`/`get_current_level` 正常 |
-| 2 | Runtime Context 读取 | ✅ 返回 D3D12、PC D3D SM5、projectPath=TAAGentTestProj |
+| 2 | Runtime Context 读取 | ✅ 返回 D3D12、PC D3D SM5、projectPath=<TEST_PROJECT> |
 | 3 | 场景结构诊断 | ✅ 报告：2 阴影投射体、66 mesh 组件、2 visible |
 | 4 | CSV Profiling | ✅ `csv_timing.json`（3s 采集） |
 | 5 | Unreal Insights GPU Trace 采集+导出 | ✅ `insights_trace.json` + `export/` + `native_export_manifest.json`（6s trace） |

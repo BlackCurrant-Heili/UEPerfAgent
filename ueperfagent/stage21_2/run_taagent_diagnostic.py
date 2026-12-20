@@ -343,6 +343,15 @@ def replay_full_diagnosis(run_dir, target_fps=None):
         return {"exitCode": 2, "summary": {"overallStatus": "failed",
                                            "shaMismatches": mismatches}}
 
+    # 1b. A run with no structure evidence can never yield a trusted
+    #     conclusion (missing evidence must not masquerade as a complete
+    #     diagnosis).
+    _structure_ids = ("runtime_context", "scene_summary", "shadow_summary",
+                      "basepass_summary", "translucency_summary")
+    if not any(r.get("evidenceId") in _structure_ids for r in records):
+        return {"exitCode": 2, "summary": {"overallStatus": "failed",
+                                           "reason": "no_structure_evidence"}}
+
     # 2. Load EVIDENCE only (structure + timing), NOT the old rule_evaluation
     #    (which is a derived conclusion, not a source of truth).
     evidence = {}

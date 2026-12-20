@@ -82,9 +82,17 @@ TOOL_REGISTRY = {
 
 
 def _bridge_call(toolset, tool, arguments):
-    """Real production bridge call (unreal_mcp_bridge -> ue_mcp_http_bridge)."""
+    """Real production bridge call (unreal_mcp_bridge -> ue_mcp_http_bridge).
+
+    The MCP address/port/url-path come from the central config
+    (taagent_config.py, fed by taagent_config.json / env vars), so a custom MCP
+    endpoint configured at install time actually reaches the connection layer.
+    """
     import unreal_mcp_bridge
-    bridge = unreal_mcp_bridge.connect()
+    import taagent_config as _cfg
+    bridge = unreal_mcp_bridge.connect(
+        base_url=_cfg.MCP_BASE_URL, port=_cfg.MCP_PORT,
+        url_path=_cfg.MCP_URL_PATH)
     try:
         return bridge.call_tool(toolset, tool, arguments)
     finally:
@@ -460,17 +468,29 @@ def _sha256_file(path):
 def verify_evidence_shas(records, run_dir=None):
     """Recompute each registered evidence file's SHA256 and return (ok, mismatches).
 
+    Fail-closed hardening (v1.0.1):
+      - an EMPTY records list is rejected (a run with no evidence can never be
+        trusted as a verified replay);
+      - a registered file that is MISSING or whose SHA differs is a mismatch;
+      - an UNREGISTERED .json evidence file in run_dir is rejected (stale /
+        injected / unrelated evidence can never silently enter the analysis).
+
     When run_dir is given, the evidence file is resolved relative to run_dir
     (by basename) so a relocated/copied run directory is verified against its
     own files, not the original absolute rawPath provenance.
     """
     mismatches = []
+    if not records:
+        return False, [{"problem": "empty_manifest"}]
+    registered_basenames = set()
     for rec in records:
         raw_path = rec.get("rawPath")
         if run_dir and raw_path:
             path = os.path.join(run_dir, os.path.basename(raw_path))
         else:
             path = raw_path
+        if raw_path:
+            registered_basenames.add(os.path.basename(raw_path))
         if not path or not os.path.isfile(path):
             mismatches.append({"evidenceId": rec.get("evidenceId"),
                                "problem": "missing_file"})
@@ -480,6 +500,18 @@ def verify_evidence_shas(records, run_dir=None):
             mismatches.append({"evidenceId": rec.get("evidenceId"),
                                "expected": rec.get("rawSha256"),
                                "actual": actual})
+    # unregistered evidence files in the run dir are rejected (never silently
+    # trusted / carried into analysis).  The manifest itself is whitelisted.
+    if run_dir and os.path.isdir(run_dir):
+        for name in sorted(os.listdir(run_dir)):
+            if not name.endswith(".json"):
+                continue
+            if name in registered_basenames:
+                continue
+            if name == "evidence_manifest.json":
+                continue
+            mismatches.append({"evidenceId": name,
+                               "problem": "unregistered_file"})
     return (not mismatches), mismatches
 
 

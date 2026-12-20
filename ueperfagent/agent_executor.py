@@ -175,7 +175,10 @@ def _execute_step(step, intent, mode, evidence_dir, evidence, pass_analysis, csv
         if step["stepId"] == "cpu_investigation":
             return _cpu_investigation(evidence)
         if step["stepId"] == "gpu_investigation":
-            return _gpu_investigation(evidence, pass_analysis)
+            # Prefer the LATEST live GPU analysis produced by THIS run's
+            # gpu_pass_analysis step over a possibly-stale file-loaded one.
+            latest = evidence.get("gpu_pass_analysis") or pass_analysis
+            return _gpu_investigation(evidence, latest)
         if step["stepId"] == "report":
             return _build_report(evidence, intent, pass_analysis)
         if step["stepId"] == "binding_unknown":
@@ -248,6 +251,9 @@ def _execute_step(step, intent, mode, evidence_dir, evidence, pass_analysis, csv
         return o.evaluate_rules_frozen(evidence_dir or os.curdir)
 
     if tool == "case_retrieval":
+        if not cases_dir:
+            cases_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                     "cases")
         store = cl.CaseStore(cases_dir)
         cases = store.load_all()
         return cl.build_case_suggestions(intent.get("userGoal", ""), cases)
@@ -258,7 +264,10 @@ def _execute_step(step, intent, mode, evidence_dir, evidence, pass_analysis, csv
     if tool == "find_object_mapping":
         if mode == "live":
             import unreal_mcp_bridge
-            b = unreal_mcp_bridge.connect()
+            import taagent_config as _cfg
+            b = unreal_mcp_bridge.connect(base_url=_cfg.MCP_BASE_URL,
+                                          port=_cfg.MCP_PORT,
+                                          url_path=_cfg.MCP_URL_PATH)
             try:
                 return b.call_tool("TAAgentTools.TAObjectAttributionToolset",
                                    "GetPrimitiveComponentMapping", {})
@@ -271,7 +280,10 @@ def _execute_step(step, intent, mode, evidence_dir, evidence, pass_analysis, csv
     if tool == "find_actors":
         if mode == "live":
             import unreal_mcp_bridge
-            b = unreal_mcp_bridge.connect()
+            import taagent_config as _cfg
+            b = unreal_mcp_bridge.connect(base_url=_cfg.MCP_BASE_URL,
+                                          port=_cfg.MCP_PORT,
+                                          url_path=_cfg.MCP_URL_PATH)
             try:
                 return b.call_tool("editor_toolset.toolsets.scene.SceneTools", "find_actors",
                                    {"name": "", "tag": "", "collision_channels": []})
@@ -302,7 +314,11 @@ def _binding_decision(evidence, intent):
 
 
 def _cpu_investigation(evidence):
-    """CPU-bound investigation: identify the dominant CPU thread from the CSV."""
+    """CPU-bound investigation: identify the dominant CPU thread from the
+    ALREADY-CAPTURED CSV timing (budget.threadTimingMedianMs).  This is a
+    derivation over existing trusted CSV evidence - it does NOT re-capture and
+    does NOT call a separate thread-investigation tool.  The source field makes
+    that provenance explicit (never masqueraded as an independent tool call)."""
     budget = evidence.get("frame_budget") or {}
     threads = budget.get("threadTimingMedianMs") or {}
     gt = threads.get("GameThreadTime")
@@ -312,9 +328,11 @@ def _cpu_investigation(evidence):
         dominant = "GameThread" if gt >= rt else "RenderThread"
     return {
         "stepId": "cpu_investigation",
+        "source": "csv_derived",
         "threadTimingMedianMs": threads,
         "dominantThread": dominant,
-        "note": "CPU-bound: %s is the dominant thread" % dominant if dominant else "thread timing unavailable",
+        "note": "CPU-bound: %s is the dominant thread (derived from captured CSV timing)"
+                % dominant if dominant else "thread timing unavailable",
     }
 
 

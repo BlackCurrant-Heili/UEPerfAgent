@@ -63,6 +63,17 @@ def plan_tasks(intent, max_steps=12):
         add("gpu_pass_analysis", "gpu_pass_analysis", ["translucency_summary"],
             required=False, optional=True)
 
+    if "basepass" in domains or "foliage" in domains:
+        # BasePass / foliage: the opaque-masked-WPO population summary.
+        add("basepass_summary", "basepass_summary")
+        add("gpu_pass_analysis", "gpu_pass_analysis", ["basepass_summary"],
+            required=False, optional=True)
+
+    if "translucency" in domains:
+        add("translucency_summary", "translucency_summary")
+        add("gpu_pass_analysis", "gpu_pass_analysis", ["translucency_summary"],
+            required=False, optional=True)
+
     if intent.get("targetFps") or "fps" in domains:
         # Correct dependency order: capture/analysis FIRST, then budget which
         # consumes their evidence, then the binding decision.

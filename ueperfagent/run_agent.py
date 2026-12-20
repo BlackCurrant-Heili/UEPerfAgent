@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(_DIR, "stage21_2"))
 
 import agent_executor as executor
 
-_DEFAULT_CASES = os.path.join(_DIR, "..", "..", "Saved", "TAAgent", "v2", "stage_23", "cases")
+_DEFAULT_CASES = os.path.join(_DIR, "cases")
 
 
 def run(query, mode="replay", evidence_dir=None, csv_path=None,

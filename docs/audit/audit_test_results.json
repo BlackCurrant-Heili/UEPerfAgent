@@ -1,0 +1,49 @@
+{
+  "auditVersion": "v1.0.0-alpha",
+  "auditCommit": "a34e845ea8f2297f9bd6558ffb7ea67001021151",
+  "generatedAt": "2026-12-20",
+  "methodology": "独立审核：读源码 + 独立反例测试 + 全量单测。区分 REAL_UE / UNIT_TEST / REPLAY / MOCK / SOURCE_READ。不修改生产源码、不伪造数据、不改测试预期。",
+  "unitTests": {
+    "total": 133,
+    "suites": {
+      "AgentExecutor": 9, "AgentPlanner": 15, "CaseLibrary": 16,
+      "GpuPassCostAnalysis": 19, "NativeExportProvider": 24,
+      "ObjectCorrelation": 3, "PerformanceAdvisor": 27,
+      "RenderDocForensics": 11, "UnifiedDiagnostic": 9
+    },
+    "verdict": "all green (offline, no editor)"
+  },
+  "counterExampleChecks": [
+    {"id": "P0-4a", "check": "empty_manifest_sha", "verdict": "P0-CONFIRMED",
+     "level": "UNIT_TEST",
+     "detail": "verify_evidence_shas([]) -> ok=True mismatches=[] ; empty manifest PASSES sha check",
+     "file": "stage21_2/taagent_diagnostic_orchestrator.py:460"},
+    {"id": "P0-4a", "check": "empty_manifest_replay", "verdict": "P0-CONFIRMED",
+     "level": "UNIT_TEST",
+     "detail": "replay_full_diagnosis on empty manifest -> exitCode=0 overallStatus=complete (no records, still complete)",
+     "file": "stage21_2/run_taagent_diagnostic.py:337-341,370-371"},
+    {"id": "P0-1", "check": "exporter_reads_config_module", "verdict": "P0-CONFIRMED",
+     "level": "SOURCE_READ",
+     "detail": "unreal_insights_native_export_provider._env_candidates reads ONLY env vars TAAGENT_UNREALINSIGHTS_EXE/TAAGENT_UE_ENGINE_ROOT, NOT taagent_config.json ueEngineRoot/unrealInsightsExe. install.ps1 写入的引擎路径无法到达导出器。",
+     "file": "unreal_insights_native_export_provider.py:201-213"},
+    {"id": "P0-3", "check": "cpu_investigation_calls_tool", "verdict": "P0-CONFIRMED",
+     "level": "SOURCE_READ",
+     "detail": "_cpu_investigation does NOT call a real tool; only reads budget.threadTimingMedianMs (already-captured CSV), returns dominantThread.",
+     "file": "agent_executor.py:304"},
+    {"id": "P0-4c", "check": "unregistered_evidence_checked", "verdict": "P0-CONFIRMED",
+     "level": "UNIT_TEST",
+     "detail": "verify_evidence_shas only checks registered records; unregistered files are ignored, not rejected.",
+     "file": "stage21_2/taagent_diagnostic_orchestrator.py:460"},
+    {"id": "OK-1", "check": "tampered_registered_evidence_detected", "verdict": "OK",
+     "level": "UNIT_TEST",
+     "detail": "tampered registered record -> ok=False with sha mismatch (detected correctly)"},
+    {"id": "OK-2", "check": "gpu_investigation_uses_pass_analysis", "verdict": "OK",
+     "level": "SOURCE_READ",
+     "detail": "_gpu_investigation sorts pass_analysis.keyPassFamilies (uses the pass_analysis param)"}
+  ],
+  "liveVerification": {
+    "fullDiagnosis": "REAL_UE 8/8 complete (pre-rename, on blank project TAAGentTestProj; renamed ueperfagent code re-run live: full_diagnosis 9/9 complete exit 0)",
+    "nlDiagnosis": "REAL_UE: run_agent.py COMPLETED/PARTIAL (gpu_pass_analysis SKIPPED when plan lacks trace capture — pre-existing behavior)",
+    "note": "live verification predates rename; rename is cosmetic (dirs/brand), runtime behavior unchanged"
+  }
+}

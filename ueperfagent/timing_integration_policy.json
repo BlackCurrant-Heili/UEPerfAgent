@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "policyType": "measured_timing_integration_policy",
+  "allowedMeasurementLevel": "measured_timing",
+  "allowedDerivation": "deterministic_window_aggregate",
+  "allowedAggregations": [
+    "mean",
+    "median",
+    "p50",
+    "p90",
+    "p95",
+    "p99",
+    "min",
+    "max"
+  ],
+  "countAggregateAllowedAsTiming": false,
+  "requiresDeepValidation": true,
+  "requiresRealArtifactAcceptance": true,
+  "causalClaimAllowed": false,
+  "objectAttributionAllowed": false,
+  "bottleneckClaimAllowed": false,
+  "severityInferenceAllowed": false,
+  "crossSourceArithmeticAllowed": false,
+  "crossClockArithmeticAllowed": false
+}

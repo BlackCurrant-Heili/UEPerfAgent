@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "integrationStatus": "unsupported",
+  "userInput": "看看 GPU Timing",
+  "normalizer": {
+    "normalizationStatus": "unsupported",
+    "reasonCodes": [
+      "UNSUPPORTED_SPECIALIZED_DOMAIN"
+    ],
+    "unresolvedConcepts": [
+      "gpu_timing"
+    ]
+  },
+  "normalizedIntent": null,
+  "routeDecision": null,
+  "executionAllowed": false,
+  "integrationReasonCodes": [
+    "UNSUPPORTED_INTENT_NOT_ROUTED"
+  ],
+  "integrationGuardrails": {
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "routeTargetExecution": false,
+    "semanticMutation": false
+  }
+}

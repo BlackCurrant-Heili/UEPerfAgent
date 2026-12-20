@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "registryType": "taagent_timing_sources",
+  "registryNote": "Stage 15.1 / 15.1.1 Timing Evidence Contract / Source Registry. Contract only: this registry declares what timing sources look like, what a timing metric looks like, which conversions are machine-verifiable, and which timing claims are legal. It does not parse any profiler output, does not run any capture, and contains no scene facts, no performance budgets, no slowness definitions, and no bottleneck claims. Capability declarations are not availability: availability is decided by the 15.2 / 15.3 adapters after actually parsing an artifact. 15.1.1: metric capability binding and conversion arithmetic are machine-enforced; the top-level schema is exact.",
+  "sourceTypes": [
+    "csv_profiler",
+    "unreal_insights_export"
+  ],
+  "metricFamilies": [
+    "frame",
+    "game_thread",
+    "render_thread",
+    "rhi_thread",
+    "gpu",
+    "cpu_scope",
+    "gpu_scope",
+    "counter"
+  ],
+  "clockDomains": [
+    "cpu_wall",
+    "gpu_duration",
+    "frame_duration",
+    "counter_sample"
+  ],
+  "durationSemantics": [
+    "inclusive",
+    "exclusive",
+    "sample",
+    "aggregate",
+    "frame_total",
+    "counter",
+    "unknown"
+  ],
+  "aggregationTypes": [
+    "sample",
+    "mean",
+    "median",
+    "p50",
+    "p90",
+    "p95",
+    "p99",
+    "min",
+    "max",
+    "sum",
+    "count"
+  ],
+  "units": [
+    "seconds",
+    "milliseconds",
+    "microseconds",
+    "cycles",
+    "count",
+    "percentage"
+  ],
+  "frameIdTypes": [
+    "csv_frame_index",
+    "insights_frame_index",
+    "engine_frame_number",
+    "capture_relative_index"
+  ],
+  "alignmentStatuses": [
+    "verified_same_capture",
+    "verified_mapped",
+    "unverified",
+    "not_applicable"
+  ],
+  "metricSchema": {
+    "requiredFields": [
+      "metricId",
+      "metricFamily",
+      "name",
+      "clockDomain",
+      "rawValue",
+      "rawUnit",
+      "canonicalValueMs",
+      "conversionStatus",
+      "durationSemantic",
+      "aggregation",
+      "sampleCount",
+      "frameRange",
+      "sourceRef",
+      "measurementKind",
+      "measurementLevel",
+      "measurementStatus"
+    ],
+    "optionalFields": [
+      "metricKey",
+      "sourceMetricKey",
+      "denominatorSemantic",
+      "conversionMetadata"
+    ],
+    "measurementKinds": [
+      "duration",
+      "counter",
+      "percentage"
+    ],
+    "measurementLevels": [
+      "measured_timing",
+      "measured_context"
+    ],
+    "measurementStatuses": [
+      "measured",
+      "missing",
+      "unsupported",
+      "invalid",
+      "not_applicable"
+    ],
+    "conversionStatuses": [
+      "exact",
+      "not_required",
+      "unsupported",
+      "missing_conversion_metadata"
+    ]
+  },
+  "frameSelectionPolicy": {
+    "allowedPolicies": [
+      "all_valid_frames",
+      "explicit_range",
+      "explicit_indices",
+      "steady_state_range"
+    ],
+    "steadyStateRequiresExplicitConfig": true,
+    "warmupExclusionRequiresExplicitConfig": true,
+    "automaticOutlierRemovalAllowed": false
+  },
+  "conversionContract": {
+    "canonicalUnit": "milliseconds",
+    "conversionFactors": {
+      "seconds": 1000.0,
+      "milliseconds": 1.0,
+      "microseconds": 0.001
+    },
+    "floatingTolerance": {
+      "relTol": 1e-12,
+      "absTol": 1e-12
+    },
+    "cyclesPolicy": "exact_conversion_forbidden_without_metadata",
+    "cyclesWithoutMetadataStatus": "missing_conversion_metadata"
+  },
+  "metricSourceBinding": {
+    "familyMustBeSupportedBySource": true,
+    "unitMustBeSupportedBySource": true,
+    "gpuMetricsRequireGpuCapability": true,
+    "gpuScopeRequiresGpuScopeCapability": true,
+    "cpuScopeRequiresCpuScopeCapability": true,
+    "disabledSourceMayNotPublishMeasured": true
+  },
+  "sources": [
+    {
+      "sourceType": "csv_profiler",
+      "adapterId": "ue_csv_profiler_v1",
+      "adapterVersion": 1,
+      "enabled": true,
+      "description": "UE CSV stat profiler output: per-frame stat rows with thread totals, GPU frame time when the GPU stat set is enabled, named stat breakdowns, and counters. Capability declaration only; no CSV is parsed in 15.1.",
+      "supportedMetricFamilies": [
+        "frame",
+        "game_thread",
+        "render_thread",
+        "rhi_thread",
+        "gpu",
+        "cpu_scope",
+        "counter"
+      ],
+      "supportedUnits": [
+        "seconds",
+        "milliseconds",
+        "microseconds",
+        "cycles",
+        "count",
+        "percentage"
+      ],
+      "supportsFrameIdentity": true,
+      "supportsGpuTiming": "conditional",
+      "supportsCpuScopes": true,
+      "supportsGpuScopes": false,
+      "claimBoundary": {
+        "measuredTimingOnly": true,
+        "causalAttributionAllowed": false,
+        "objectAttributionAllowed": false,
+        "bottleneckClaimAllowed": false,
+        "performanceBudgetAllowed": false
+      }
+    },
+    {
+      "sourceType": "unreal_insights_export",
+      "adapterId": "ue_insights_export_v1",
+      "adapterVersion": 1,
+      "enabled": true,
+      "description": "Unreal Insights exported timing view: per-frame CPU and GPU timing scopes with inclusive and exclusive durations. Capability declaration only; no export is parsed in 15.1.",
+      "supportedMetricFamilies": [
+        "frame",
+        "game_thread",
+        "render_thread",
+        "rhi_thread",
+        "gpu",
+        "cpu_scope",
+        "gpu_scope",
+        "counter"
+      ],
+      "supportedUnits": [
+        "seconds",
+        "milliseconds",
+        "microseconds",
+        "count",
+        "percentage"
+      ],
+      "supportsFrameIdentity": true,
+      "supportsGpuTiming": "conditional",
+      "supportsCpuScopes": true,
+      "supportsGpuScopes": true,
+      "claimBoundary": {
+        "measuredTimingOnly": true,
+        "causalAttributionAllowed": false,
+        "objectAttributionAllowed": false,
+        "bottleneckClaimAllowed": false,
+        "performanceBudgetAllowed": false
+      }
+    }
+  ],
+  "guardrails": {
+    "crossClockDomainSummationAllowed": false,
+    "nestedInclusiveSummationAllowed": false,
+    "missingTimingMayBeZero": false,
+    "gpuTimingMayBeEstimatedFromStructuralWork": false,
+    "timingMayImplyCausality": false,
+    "timingMayImplyObjectAttribution": false,
+    "sameLevelImpliesSameCapture": false
+  }
+}

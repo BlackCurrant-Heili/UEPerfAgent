@@ -1,0 +1,94 @@
+{
+  "claimExplanations": [
+    {
+      "claimId": "scene.alignment_unverified.fact.0",
+      "explanationText": "The deterministic contract reports: Scene-state alignment is unverified: same level package does not prove identical scene state.",
+      "recommendationRefs": [
+        "same_state_recapture"
+      ],
+      "statementClass": "investigation_signal_only"
+    },
+    {
+      "claimId": "shadow.wpo_candidate_present.fact.0",
+      "explanationText": "The deterministic contract reports: The shadow report contains a representative WPO shadow-caster bucket.",
+      "recommendationRefs": [
+        "review_wpo_shadow_interaction"
+      ],
+      "statementClass": "investigation_signal_only"
+    },
+    {
+      "claimId": "basepass.masked_candidate_present.fact.0",
+      "explanationText": "The deterministic contract reports: The BasePass report records a masked material-slot population of 344 scanned components.",
+      "recommendationRefs": [
+        "review_masked_materials"
+      ],
+      "statementClass": "investigation_signal_only"
+    },
+    {
+      "claimId": "renderdoc.gpu_timing_missing.fact.0",
+      "explanationText": "The deterministic contract reports: gpuTimingAvailable is false: measured timing evidence is absent and no timing-based conclusion can be drawn.",
+      "recommendationRefs": [
+        "acquire_gpu_timing"
+      ],
+      "statementClass": "diagnostic_signal_only"
+    }
+  ],
+  "limitations": [
+    "Explanations are non-authoritative paraphrases of deterministic claims."
+  ],
+  "prohibitedInferenceAcknowledgement": {
+    "costRankingNotPerformed": true,
+    "newFactsNotGenerated": true,
+    "rulesNotReevaluated": true,
+    "severityInferenceNotPerformed": true
+  },
+  "recommendationReferences": [
+    {
+      "recommendationKey": "same_state_recapture",
+      "relatedClaimIds": [
+        "scene.alignment_unverified.fact.0"
+      ]
+    },
+    {
+      "recommendationKey": "review_wpo_shadow_interaction",
+      "relatedClaimIds": [
+        "shadow.wpo_candidate_present.fact.0"
+      ]
+    },
+    {
+      "recommendationKey": "review_masked_materials",
+      "relatedClaimIds": [
+        "basepass.masked_candidate_present.fact.0"
+      ]
+    },
+    {
+      "recommendationKey": "acquire_gpu_timing",
+      "relatedClaimIds": [
+        "renderdoc.gpu_timing_missing.fact.0"
+      ]
+    }
+  ],
+  "responseType": "rule_explanation_response",
+  "schemaVersion": 1,
+  "sourceExplanationSnapshotId": "b22f4e16d3ece04d97237c24090e3b1483ecbc8cc5559902a133db2653ee4458",
+  "summary": {
+    "claimRefs": [
+      "scene.alignment_unverified.fact.0",
+      "shadow.wpo_candidate_present.fact.0",
+      "basepass.masked_candidate_present.fact.0",
+      "renderdoc.gpu_timing_missing.fact.0"
+    ],
+    "text": "4 deterministic findings were published and 1 signal remains unknown."
+  },
+  "unknownExplanations": [
+    {
+      "claimsUncertainty": true,
+      "explanationText": "This rule could not be confirmed from the available evidence and remains unknown.",
+      "ruleId": "renderdoc.object_attribution_missing",
+      "unknownReasonCodes": [
+        "REQUIRED_EVIDENCE_UNAVAILABLE",
+        "EVIDENCE_PATH_MISSING"
+      ]
+    }
+  ]
+}

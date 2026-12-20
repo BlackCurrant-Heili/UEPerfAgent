@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "normalizationStatus": "normalized",
+  "normalizedIntent": {
+    "schemaVersion": 1,
+    "action": "diagnose",
+    "domains": [
+      "basepass"
+    ],
+    "target": {
+      "type": "material",
+      "identifier": null
+    },
+    "requestedOutput": "default",
+    "explicitRouteId": null
+  },
+  "unresolvedConcepts": [],
+  "reasonCodes": [
+    "NORMALIZED",
+    "SELECTED_ENTITY_CONTEXT"
+  ],
+  "normalizerGuardrails": {
+    "semanticNormalizationOnly": true,
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "finalRouteSelection": false,
+    "performanceJudgment": false
+  }
+}

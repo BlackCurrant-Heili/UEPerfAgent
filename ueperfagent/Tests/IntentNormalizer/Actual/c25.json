@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "normalizationStatus": "normalized",
+  "normalizedIntent": {
+    "schemaVersion": 1,
+    "action": "diagnose",
+    "domains": [
+      "shadow"
+    ],
+    "target": {
+      "type": "none",
+      "identifier": null
+    },
+    "requestedOutput": "default",
+    "explicitRouteId": "diagnose.shadow"
+  },
+  "unresolvedConcepts": [],
+  "reasonCodes": [
+    "NORMALIZED",
+    "EXPLICIT_ROUTE_PASSTHROUGH"
+  ],
+  "normalizerGuardrails": {
+    "semanticNormalizationOnly": true,
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "finalRouteSelection": false,
+    "performanceJudgment": false
+  }
+}

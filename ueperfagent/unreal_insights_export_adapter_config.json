@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "configType": "ue_insights_export_adapter_config",
+  "sourceType": "unreal_insights_export",
+  "adapterId": "ue_insights_export_v1",
+  "adapterVersion": 1,
+  "format": "delimited_table",
+  "encoding": "utf-8-sig",
+  "delimiter": ",",
+  "exportGranularity": "per_frame_event_sample",
+  "frameIdentity": {
+    "mode": "column",
+    "columnName": "Frame",
+    "frameIdType": "insights_frame_index"
+  },
+  "eventIdentity": {
+    "eventNameColumn": "Name"
+  },
+  "columns": {
+    "headerPolicy": "first_non_empty_record"
+  },
+  "metricMappings": [
+    {
+      "columnName": "InclusiveDurationMs",
+      "metricKey": "scope_inclusive_ms",
+      "metricFamily": "cpu_scope",
+      "measurementKind": "duration",
+      "rawUnit": "milliseconds",
+      "durationSemantic": "inclusive",
+      "required": true,
+      "sourceMetricKey": "InclusiveDurationMs"
+    },
+    {
+      "columnName": "ExclusiveDurationMs",
+      "metricKey": "scope_exclusive_ms",
+      "metricFamily": "cpu_scope",
+      "measurementKind": "duration",
+      "rawUnit": "milliseconds",
+      "durationSemantic": "exclusive",
+      "required": true,
+      "sourceMetricKey": "ExclusiveDurationMs"
+    },
+    {
+      "columnName": "GpuDurationMs",
+      "metricKey": "gpu_scope_ms",
+      "metricFamily": "gpu_scope",
+      "measurementKind": "duration",
+      "rawUnit": "milliseconds",
+      "durationSemantic": "inclusive",
+      "required": false,
+      "sourceMetricKey": "GpuDurationMs"
+    }
+  ]
+}

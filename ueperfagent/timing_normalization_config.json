@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "configType": "timing_normalization_config",
+  "sources": [
+    {
+      "sourceId": "csv_primary",
+      "sourceType": "csv_profiler"
+    },
+    {
+      "sourceId": "insights_primary",
+      "sourceType": "unreal_insights_export"
+    }
+  ],
+  "frameSelection": {
+    "csv_primary": {
+      "policy": "all_valid_frames"
+    },
+    "insights_primary": {
+      "policy": "all_valid_frames"
+    }
+  },
+  "seriesSelectors": [
+    {
+      "seriesId": "csv.frame_time",
+      "sourceId": "csv_primary",
+      "metricFamily": "frame",
+      "sourceMetricKey": "FrameTime",
+      "occurrencePolicy": "require_single_per_frame",
+      "aggregations": ["mean", "median", "p50", "p90", "p95", "p99", "min", "max", "count"],
+      "required": true
+    },
+    {
+      "seriesId": "insights.basepass",
+      "sourceId": "insights_primary",
+      "metricFamily": "gpu_scope",
+      "sourceMetricKey": "GpuDurationMs",
+      "eventMatch": {
+        "eventName": "BasePass",
+        "track": null,
+        "thread": null
+      },
+      "occurrencePolicy": "require_single_per_frame",
+      "aggregations": ["mean", "median", "p95"],
+      "required": false
+    }
+  ],
+  "aggregationPolicy": {
+    "percentileMethod": "linear_interpolation_v1"
+  },
+  "alignment": {
+    "mode": "none"
+  }
+}

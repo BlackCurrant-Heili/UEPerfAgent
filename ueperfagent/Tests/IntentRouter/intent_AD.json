@@ -1,0 +1,10 @@
+{
+  "action": "inspect",
+  "domains": [
+    "material"
+  ],
+  "target": {
+    "type": "material",
+    "identifier": null
+  }
+}

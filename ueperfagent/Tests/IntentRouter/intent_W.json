@@ -1,0 +1,7 @@
+{
+  "action": "diagnose",
+  "domains": [
+    "scene"
+  ],
+  "explicitRouteId": "no.such.route"
+}

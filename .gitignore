@@ -1,0 +1,35 @@
+# ---- UE build artifacts ----
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+Saved/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.opensdf
+*.sdf
+*.suo
+
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ---- TAAgent runtime output ----
+runs/
+*.log
+*.rdc
+*.utrace
+*.csv
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---- Python build artifacts ----
+build/
+*.egg-info/
+dist/

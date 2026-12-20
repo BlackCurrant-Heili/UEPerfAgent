@@ -1,0 +1,141 @@
+# UEPerfAgent — Read-Only Unreal Performance Diagnosis
+
+UEPerfAgent is a **read-only** Unreal Engine performance-diagnosis toolchain + a
+deterministic analysis agent. It collects scene structure, CSV/Insights timing,
+and GPU pass cost, runs a frozen rule engine and a rule-based knowledge base,
+and produces quantitative diagnosis + optimization suggestions. It is **not a
+trained ML model** — the rule engine is deterministic three-valued logic and
+the knowledge base is an evidence-driven rule table.
+
+> **Read-only only.** This release does NOT include the mutation / rollback /
+> write paths. It never modifies your level, saves packages, or changes frozen
+> policy.
+
+---
+
+## 1. What's inside
+
+| Component | Path | Role |
+|---|---|---|
+| UE plugin | `plugins/TAAgentTools` | Read-only toolsets: scene render, timing capture, benchmark camera, profiling, object attribution, runtime context |
+| Python toolchain | `ueperfagent` | MCP HTTP bridge, orchestrator, providers, frozen rule engine, knowledge base, agent |
+| MCP client template | `mcp/mcp_config_template.json` | Client config for the Unreal MCP + RenderDoc MCP servers |
+| Config | `config/taagent_config.json` | Default paths (engine root, MCP, output) |
+| Scripts | `install.ps1`, `check_environment.ps1` | Install + environment check |
+
+## 2. Prerequisites
+
+- **Windows 10/11** + **PowerShell 5.1+**.
+- **Python 3.10+** (stdlib-only; no third-party packages).
+- **Unreal Engine 5.x** editor, with these engine plugins available/enabled:
+  `ModelContextProtocol`, `AllToolsets`, `ToolsetRegistry`, `RenderDocPlugin`, `PCG`.
+  > **A complete engine source build is required** to compile the plugin from
+  > source: the engine must contain `Engine/Restricted/NotForLicensees`
+  > (AutoRTFM/ClangRTFM toolchain). A partial source build that is missing this
+  > restricted content cannot compile any C++ plugin.
+- **Visual Studio 2022** with the **C++ game development** workload (to compile
+  the plugin). **.NET SDK** (`dotnet`) for UnrealBuildTool.
+- **RenderDoc** (optional) — only needed for RenderDoc forensics; the
+  `renderdoc-mcp` server is a separate tool you provide.
+
+## 3. Install
+
+```powershell
+cd UEPerfAgent
+.\install.ps1 -ProjectPath "G:\MyProjects\MyGame" -EnginePath "F:\UE_5.5"
+```
+
+This copies `plugins/TAAgentTools` → `<Project>/plugins/TAAgentTools` and
+`ueperfagent` → `<Project>/ueperfagent`, enables the required engine
+plugins in `<Project>.uproject`, and writes a project-local
+`taagent_config.json` with your engine path.
+
+Then **open the project in the Unreal Editor** — the first open compiles the
+plugin and starts the MCP HTTP server on `http://127.0.0.1:8000/mcp`. Keep the
+editor open while you run diagnoses.
+
+## 4. MCP server configuration
+
+The **Unreal MCP server is hosted by the editor** (the `ModelContextProtocol`
+plugin); there is no separate process to start. Point your MCP client at it:
+
+```json
+{ "mcpServers": { "unreal-mcp": { "type": "http", "url": "http://127.0.0.1:8000/mcp" } } }
+```
+
+The **RenderDoc MCP server** (`renderdoc-mcp`) is a separate stdio executable
+that you build/install yourself (third-party; see §8 License). It is optional
+and only used by the RenderDoc forensics path.
+
+```json
+{ "mcpServers": { "renderdoc-mcp": { "type": "stdio", "command": "<path>/renderdoc-mcp.exe", "args": [] } } }
+```
+
+A combined template is at `mcp/mcp_config_template.json`.
+
+## 5. Check the environment
+
+```powershell
+.\check_environment.ps1 -ProjectPath "G:\MyProjects\MyGame" -EnginePath "F:\UE_5.5"
+```
+
+## 6. Usage
+
+### 6.1 One-command live diagnosis
+
+```powershell
+cd G:\MyProjects\MyGame\ueperfagent\stage21_2
+python run_taagent_diagnostic.py --task full_diagnosis --mode live `
+  --csv-seconds 3 --insights-seconds 6 --target-fps 60 `
+  --output-base "G:\MyProjects\MyGame\Saved\UEPerfAgent\runs"
+```
+
+One command runs: scene-structure capture → CSV profiling → Insights trace →
+native export → GPU pass analysis → frozen rule engine → frame-budget
+diagnosis → recommendations → unified report.
+
+### 6.2 Natural-language diagnosis (agent CLI)
+
+```powershell
+cd G:\MyProjects\MyGame\ueperfagent
+python run_agent.py --query "为什么 BasePass 比较重？" --mode live
+```
+
+### 6.3 Historical replay (SHA-verified, no stale conclusions)
+
+```powershell
+python run_taagent_diagnostic.py --task full_diagnosis --mode replay `
+  --manifest "<run_dir>" --target-fps 120
+```
+
+### 6.4 Path configuration
+
+`ueperfagent/taagent_config.py` reads, in priority order: environment
+variables → `taagent_config.json` → derived defaults. Environment variables:
+`TAAGENT_UNREALINSIGHTS_EXE`, `TAAGENT_UE_ENGINE_ROOT`, `TAAGENT_MCP_BASE_URL`,
+`TAAGENT_MCP_PORT`, `TAAGENT_MCP_URL_PATH`, `TAAGENT_OUTPUT_BASE`.
+
+## 7. Examples
+
+See `examples/` for ready-to-run PowerShell / Python snippets.
+
+## 8. License & third-party dependencies
+
+UEPerfAgent is provided as-is for performance diagnosis. Third-party dependencies
+you must install/verify yourself:
+
+- **Unreal Engine** (Epic) — engine + UnrealInsights.exe.
+- **RenderDoc** + **renderdoc-mcp** — optional, for RenderDoc forensics; not
+  distributed here.
+- No third-party Python packages are bundled.
+
+## 9. Known limitations
+
+- **Object-level GPU attribution is UNKNOWN**: the toolset produces *structural*
+  (pass/class-level) candidates, not verified per-object GPU attribution.
+- **Measured GPU bottleneck is not auto-verified** without a controlled A/B
+  experiment.
+- Read-only only: no mutation, no rollback, no SavePackage.
+
+See `Saved/UEPerfAgent`-style acceptance docs in the source repo for the full
+acceptance matrix.

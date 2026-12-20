@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "unreal-mcp": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp"
+    },
+    "renderdoc-mcp": {
+      "type": "stdio",
+      "command": "<path-to>/renderdoc-mcp.exe",
+      "args": []
+    }
+  }
+}

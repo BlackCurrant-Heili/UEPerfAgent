@@ -1,0 +1,10 @@
+{
+  "action": "diagnose",
+  "domains": [
+    "translucency"
+  ],
+  "target": {
+    "type": "material",
+    "identifier": null
+  }
+}

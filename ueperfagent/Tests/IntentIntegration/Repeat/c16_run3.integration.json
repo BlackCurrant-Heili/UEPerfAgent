@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "integrationStatus": "routed",
+  "userInput": "看看当前选中的对象",
+  "normalizer": {
+    "normalizationStatus": "normalized",
+    "reasonCodes": [
+      "NORMALIZED",
+      "SELECTED_ENTITY_CONTEXT"
+    ],
+    "unresolvedConcepts": []
+  },
+  "normalizedIntent": {
+    "schemaVersion": 1,
+    "action": "inspect",
+    "domains": [
+      "actor"
+    ],
+    "target": {
+      "type": "selected_actor",
+      "identifier": null
+    },
+    "requestedOutput": "default",
+    "explicitRouteId": null
+  },
+  "routeDecision": {
+    "schemaVersion": 1,
+    "routeStatus": "single",
+    "normalizedIntent": {
+      "schemaVersion": 1,
+      "action": "inspect",
+      "domains": [
+        "actor"
+      ],
+      "target": {
+        "type": "selected_actor",
+        "identifier": null
+      },
+      "requestedOutput": "default",
+      "explicitRouteId": null
+    },
+    "primaryRoute": {
+      "routeId": "entity.selected_actor",
+      "stage": 3,
+      "routeType": "tool",
+      "targetName": "GetSelectedActorRenderInfo",
+      "artifactFirst": false,
+      "defaultMcpPolicy": "none",
+      "autoExecute": true,
+      "requiredInputs": []
+    },
+    "routes": [
+      {
+        "routeId": "entity.selected_actor",
+        "stage": 3,
+        "routeType": "tool",
+        "targetName": "GetSelectedActorRenderInfo",
+        "artifactFirst": false,
+        "defaultMcpPolicy": "none",
+        "autoExecute": true,
+        "requiredInputs": []
+      }
+    ],
+    "supportingRoutes": [],
+    "executionReady": true,
+    "missingInputs": [],
+    "reasonCodes": [],
+    "routerGuardrails": {
+      "decisionOnly": true,
+      "mcpCalls": 0,
+      "renderDocTraversal": false,
+      "ueRescan": false,
+      "sceneStateRead": false,
+      "artifactRead": false,
+      "llmRouteSelection": false,
+      "futureStageRoutingDisabled": true
+    }
+  },
+  "executionAllowed": true,
+  "integrationReasonCodes": [
+    "ROUTED_NORMALIZED_INTENT"
+  ],
+  "integrationGuardrails": {
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "routeTargetExecution": false,
+    "semanticMutation": false
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "integrationStatus": "routed",
+  "userInput": "整体分析，重点看阴影",
+  "normalizer": {
+    "normalizationStatus": "normalized",
+    "reasonCodes": [
+      "NORMALIZED",
+      "SCENE_PLUS_SUBSYSTEM"
+    ],
+    "unresolvedConcepts": []
+  },
+  "normalizedIntent": {
+    "schemaVersion": 1,
+    "action": "analyze",
+    "domains": [
+      "scene",
+      "shadow"
+    ],
+    "target": {
+      "type": "none",
+      "identifier": null
+    },
+    "requestedOutput": "default",
+    "explicitRouteId": null
+  },
+  "routeDecision": {
+    "schemaVersion": 1,
+    "routeStatus": "single",
+    "normalizedIntent": {
+      "schemaVersion": 1,
+      "action": "analyze",
+      "domains": [
+        "scene",
+        "shadow"
+      ],
+      "target": {
+        "type": "none",
+        "identifier": null
+      },
+      "requestedOutput": "default",
+      "explicitRouteId": null
+    },
+    "primaryRoute": {
+      "routeId": "scene.full_analysis",
+      "stage": 1,
+      "routeType": "skill",
+      "targetName": "analyze-current-scene-performance",
+      "artifactFirst": false,
+      "defaultMcpPolicy": "none",
+      "autoExecute": true,
+      "requiredInputs": []
+    },
+    "routes": [
+      {
+        "routeId": "scene.full_analysis",
+        "stage": 1,
+        "routeType": "skill",
+        "targetName": "analyze-current-scene-performance",
+        "artifactFirst": false,
+        "defaultMcpPolicy": "none",
+        "autoExecute": true,
+        "requiredInputs": []
+      }
+    ],
+    "supportingRoutes": [
+      {
+        "routeId": "diagnose.shadow",
+        "stage": 7,
+        "routeType": "skill",
+        "targetName": "diagnose-shadow",
+        "artifactFirst": true,
+        "defaultMcpPolicy": "artifact_first_zero_mcp",
+        "autoExecute": false,
+        "requiredInputs": []
+      }
+    ],
+    "executionReady": true,
+    "missingInputs": [],
+    "reasonCodes": [
+      "SCENE_FULL_ANALYSIS",
+      "SCENE_ANALYSIS_COVERS_SUBSYSTEM_CONTEXT"
+    ],
+    "routerGuardrails": {
+      "decisionOnly": true,
+      "mcpCalls": 0,
+      "renderDocTraversal": false,
+      "ueRescan": false,
+      "sceneStateRead": false,
+      "artifactRead": false,
+      "llmRouteSelection": false,
+      "futureStageRoutingDisabled": true
+    }
+  },
+  "executionAllowed": true,
+  "integrationReasonCodes": [
+    "ROUTED_NORMALIZED_INTENT"
+  ],
+  "integrationGuardrails": {
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "routeTargetExecution": false,
+    "semanticMutation": false
+  }
+}

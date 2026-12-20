@@ -1,0 +1,6 @@
+{
+  "action": "summarize",
+  "domains": [
+    "postprocess"
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "registryType": "taagent_performance_rules",
+  "registryNote": "14.1 schema-contract demonstration registry. Rules are scene-agnostic; no actor names, no capture numbers, no bottleneck verdicts. 14.2 will interpret this registry deterministically. claimBoundary semantics: requiresTiming / requiresObjectCorrelation are claim PREREQUISITES, not topic mentions. missing != null; exists resolves even when the value is null/0/false/empty.",
+  "supportedOperators": [
+    "exists",
+    "not_exists",
+    "eq",
+    "neq",
+    "is_true",
+    "is_false",
+    "is_null",
+    "not_null",
+    "gt",
+    "gte",
+    "lt",
+    "lte",
+    "in",
+    "not_in",
+    "contains",
+    "not_contains",
+    "is_empty",
+    "non_empty",
+    "all",
+    "any",
+    "not"
+  ],
+  "supportedEvidenceSources": [
+    "performance_report",
+    "performance_snapshot",
+    "shadow_report",
+    "foliage_report",
+    "basepass_report",
+    "translucency_report",
+    "postprocess_report",
+    "renderdoc_analysis_plan",
+    "renderdoc_drilldown_plan",
+    "renderdoc_execution_budget_plan",
+    "renderdoc_strategy_bundle",
+    "measured_timing_evidence"
+  ],
+  "supportedDomains": [
+    "scene",
+    "shadow",
+    "foliage",
+    "basepass",
+    "translucency",
+    "postprocess",
+    "renderdoc"
+  ],
+  "supportedScopes": [
+    "scene_configuration",
+    "scene_structural",
+    "capture_structural",
+    "pass",
+    "subsystem",
+    "candidate",
+    "object",
+    "material",
+    "timing"
+  ],
+  "ruleStatusEnum": [
+    "triggered",
+    "not_triggered",
+    "unknown",
+    "invalid"
+  ],
+  "threeValueLogicNote": "Condition evaluation is three-valued: TRUE / FALSE / UNKNOWN. UNKNOWN arises from missing source/path, type mismatch, insufficient alignment or unavailable required evidence. UNKNOWN must never be converted to not_triggered.",
+  "evidenceLevelEnum": [
+    "configuration",
+    "structural",
+    "correlated",
+    "measured_timing"
+  ],
+  "claimLevelEnum": [
+    "fact",
+    "investigation_signal",
+    "diagnostic_signal",
+    "measured_cost_signal",
+    "causal_signal"
+  ],
+  "thresholdMetadataEnums": {
+    "thresholdType": [
+      "configuration_policy",
+      "structural_policy",
+      "measured_budget"
+    ],
+    "thresholdSource": [
+      "project_policy",
+      "engine_guideline",
+      "user_budget",
+      "measured_baseline"
+    ]
+  },
+  "rules": [
+    {
+      "ruleId": "scene.alignment_unverified",
+      "version": 1,
+      "enabled": true,
+      "domain": "scene",
+      "scope": "scene_configuration",
+      "purpose": "Detect that the scene-state alignment between UE configuration and capture evidence is unverified.",
+      "evidenceLevel": "configuration",
+      "evidenceRequirements": [
+        {
+          "source": "basepass_report",
+          "path": "sceneStateAlignment.alignmentStatus",
+          "required": true,
+          "expectedType": "string|null",
+          "semantics": "Alignment status is a limitation flag, not a performance fact."
+        }
+      ],
+      "bindings": {},
+      "conditions": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "eq",
+            "left": {
+              "evidence": "basepass_report",
+              "path": "sceneStateAlignment.alignmentStatus"
+            },
+            "right": {
+              "literal": "same_level_scene_state_unverified"
+            }
+          }
+        ]
+      },
+      "result": {
+        "resultCode": "alignment_unverified",
+        "claimLevel": "investigation_signal",
+        "signalType": "evidence_limitation",
+        "factTemplates": [
+          "Scene-state alignment is unverified: same level package does not prove identical scene state."
+        ],
+        "recommendationKeys": [
+          "same_state_recapture"
+        ]
+      },
+      "claimBoundary": {
+        "requiresTiming": false,
+        "requiresObjectCorrelation": false,
+        "populationClaimAllowed": false,
+        "causalClaimAllowed": false
+      },
+      "recommendationPolicy": {
+        "recommendationsAreNotAutoFixes": true,
+        "recommendationInterpretation": "deferred_to_llm_or_recommendation_registry"
+      }
+    },
+    {
+      "ruleId": "shadow.wpo_candidate_present",
+      "version": 1,
+      "enabled": true,
+      "domain": "shadow",
+      "scope": "candidate",
+      "purpose": "Detect that a WPO shadow-caster representative bucket exists in the shadow report. A bucket is a sample, never a population, and WPO presence is never shadow cost.",
+      "evidenceLevel": "structural",
+      "evidenceRequirements": [
+        {
+          "source": "shadow_report",
+          "path": "casters.candidateBuckets.wpoCasters",
+          "required": true,
+          "expectedType": "array|null",
+          "semantics": "Representative bucket entries are samples, not population."
+        }
+      ],
+      "bindings": {},
+      "conditions": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "non_empty",
+            "left": {
+              "evidence": "shadow_report",
+              "path": "casters.candidateBuckets.wpoCasters"
+            }
+          }
+        ]
+      },
+      "result": {
+        "resultCode": "wpo_shadow_caster_sample_present",
+        "claimLevel": "investigation_signal",
+        "signalType": "configuration_sample",
+        "factTemplates": [
+          "The shadow report contains a representative WPO shadow-caster bucket."
+        ],
+        "recommendationKeys": [
+          "review_wpo_shadow_interaction"
+        ]
+      },
+      "claimBoundary": {
+        "requiresTiming": false,
+        "requiresObjectCorrelation": false,
+        "populationClaimAllowed": false,
+        "causalClaimAllowed": false
+      },
+      "recommendationPolicy": {
+        "recommendationsAreNotAutoFixes": true,
+        "recommendationInterpretation": "deferred_to_llm_or_recommendation_registry"
+      }
+    },
+    {
+      "ruleId": "basepass.masked_candidate_present",
+      "version": 1,
+      "enabled": true,
+      "domain": "basepass",
+      "scope": "subsystem",
+      "purpose": "Detect that the BasePass report records a masked material-slot population. Masked configuration is never confirmed overdraw. >0 is an existence boundary (at least one scanned masked slot), never a cost or overdraw signal.",
+      "evidenceLevel": "structural",
+      "evidenceRequirements": [
+        {
+          "source": "basepass_report",
+          "path": "uePopulation.materialFeaturePopulations.masked",
+          "required": true,
+          "expectedType": "integer|null",
+          "semantics": "Scanned-component configuration population count."
+        }
+      ],
+      "bindings": {
+        "maskedCount": {
+          "source": "basepass_report",
+          "path": "uePopulation.materialFeaturePopulations.masked"
+        }
+      },
+      "conditions": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "gt",
+            "left": {
+              "evidence": "basepass_report",
+              "path": "uePopulation.materialFeaturePopulations.masked"
+            },
+            "right": {
+              "literal": 0
+            },
+            "thresholdType": "structural_policy",
+            "thresholdSource": "project_policy",
+            "rationaleCode": "NONZERO_MASKED_POPULATION"
+          }
+        ]
+      },
+      "result": {
+        "resultCode": "masked_material_population_recorded",
+        "claimLevel": "investigation_signal",
+        "signalType": "configuration_population",
+        "factTemplates": [
+          "The BasePass report records a masked material-slot population of {maskedCount} scanned components."
+        ],
+        "recommendationKeys": [
+          "review_masked_materials"
+        ]
+      },
+      "claimBoundary": {
+        "requiresTiming": false,
+        "requiresObjectCorrelation": false,
+        "populationClaimAllowed": true,
+        "causalClaimAllowed": false
+      },
+      "recommendationPolicy": {
+        "recommendationsAreNotAutoFixes": true,
+        "recommendationInterpretation": "deferred_to_llm_or_recommendation_registry"
+      }
+    },
+    {
+      "ruleId": "renderdoc.gpu_timing_missing",
+      "version": 1,
+      "enabled": true,
+      "domain": "renderdoc",
+      "scope": "capture_structural",
+      "purpose": "Detect that no measured GPU timing evidence exists. This is an evidence-availability signal, never a bottleneck claim.",
+      "evidenceLevel": "structural",
+      "evidenceRequirements": [
+        {
+          "source": "performance_report",
+          "path": "status.gpuTimingAvailable",
+          "required": true,
+          "expectedType": "boolean|null",
+          "semantics": "Missing field is UNKNOWN, never false."
+        }
+      ],
+      "bindings": {},
+      "conditions": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "eq",
+            "left": {
+              "evidence": "performance_report",
+              "path": "status.gpuTimingAvailable"
+            },
+            "right": {
+              "literal": false
+            }
+          }
+        ]
+      },
+      "result": {
+        "resultCode": "timing_evidence_unavailable",
+        "claimLevel": "diagnostic_signal",
+        "signalType": "evidence_availability",
+        "factTemplates": [
+          "gpuTimingAvailable is false: measured timing evidence is absent and no timing-based conclusion can be drawn."
+        ],
+        "recommendationKeys": [
+          "acquire_gpu_timing"
+        ]
+      },
+      "claimBoundary": {
+        "requiresTiming": false,
+        "requiresObjectCorrelation": false,
+        "populationClaimAllowed": false,
+        "causalClaimAllowed": false
+      },
+      "recommendationPolicy": {
+        "recommendationsAreNotAutoFixes": true,
+        "recommendationInterpretation": "deferred_to_llm_or_recommendation_registry"
+      },
+      "detectsEvidenceAbsence": "gpu_timing"
+    },
+    {
+      "ruleId": "renderdoc.object_attribution_missing",
+      "version": 1,
+      "enabled": true,
+      "domain": "renderdoc",
+      "scope": "capture_structural",
+      "purpose": "Detect that no direct UE-object-to-RenderDoc-action attribution exists. This rule detects correlation absence; it does not perform correlation and must not require it as a prerequisite.",
+      "evidenceLevel": "structural",
+      "evidenceRequirements": [
+        {
+          "source": "performance_report",
+          "path": "status.directObjectAttributionAllowed",
+          "required": true,
+          "expectedType": "boolean|null",
+          "semantics": "Missing field is UNKNOWN, never false."
+        }
+      ],
+      "bindings": {},
+      "conditions": {
+        "op": "all",
+        "conditions": [
+          {
+            "op": "eq",
+            "left": {
+              "evidence": "performance_report",
+              "path": "status.directObjectAttributionAllowed"
+            },
+            "right": {
+              "literal": false
+            }
+          }
+        ]
+      },
+      "result": {
+        "resultCode": "object_attribution_unavailable",
+        "claimLevel": "diagnostic_signal",
+        "signalType": "evidence_availability",
+        "factTemplates": [
+          "directObjectAttributionAllowed is false: object-level causal conclusions are not supported by current evidence."
+        ],
+        "recommendationKeys": [
+          "acquire_object_correlation"
+        ]
+      },
+      "claimBoundary": {
+        "requiresTiming": false,
+        "requiresObjectCorrelation": false,
+        "populationClaimAllowed": false,
+        "causalClaimAllowed": false
+      },
+      "recommendationPolicy": {
+        "recommendationsAreNotAutoFixes": true,
+        "recommendationInterpretation": "deferred_to_llm_or_recommendation_registry"
+      },
+      "detectsEvidenceAbsence": "object_correlation"
+    }
+  ],
+  "operatorSemantics": {
+    "exists": "TRUE when the source is readable AND the path resolves, even if the value is null / 0 / false / empty string / empty array. FALSE otherwise.",
+    "not_exists": "TRUE only when the source/path cannot be resolved.",
+    "is_null": "TRUE when the path exists and the value is null. UNKNOWN when the path is missing.",
+    "not_null": "TRUE when the path exists and the value is not null. UNKNOWN when the path is missing.",
+    "is_empty": "TRUE when the path exists, the value is array|string and len(value) == 0. UNKNOWN on null / missing / type mismatch.",
+    "non_empty": "TRUE when the path exists, the value is array|string and len(value) > 0. UNKNOWN on null / missing / type mismatch.",
+    "in": "left evidence scalar; right literal array; TRUE when the left value is an element of the right array.",
+    "contains": "left evidence array|string; right scalar/string literal; TRUE when the left value contains the right value.",
+    "all": "ANY FALSE -> FALSE; else ANY UNKNOWN -> UNKNOWN; else TRUE.",
+    "any": "ANY TRUE -> TRUE; else ANY UNKNOWN -> UNKNOWN; else FALSE.",
+    "not": "TRUE -> FALSE; FALSE -> TRUE; UNKNOWN -> UNKNOWN.",
+    "comparison": "All ordinary comparisons: source missing / path missing / type mismatch -> UNKNOWN, never FALSE.",
+    "missingIsNotNull": "A missing path is not a null value. is_null on a missing path is UNKNOWN."
+  }
+}

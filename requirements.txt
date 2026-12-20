@@ -1,0 +1,12 @@
+# UEPerfAgent read-only diagnosis — Python runtime dependencies.
+#
+# The UEPerfAgent read-only diagnostic toolchain uses ONLY the Python standard
+# library (json / os / hashlib / hmac / urllib / http.client / subprocess /
+# argparse / datetime / statistics / csv / ...).  There are NO third-party
+# Python packages required.
+#
+# Required Python version: 3.10+  (validated on 3.14; stdlib-only, no
+# version-pinned package constraints).
+#
+# This file is intentionally empty.  If you use a virtual environment,
+# `pip install -r requirements.txt` will succeed with nothing to install.

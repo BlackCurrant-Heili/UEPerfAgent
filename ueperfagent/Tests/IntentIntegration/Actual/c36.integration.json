@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "integrationStatus": "unsupported",
+  "userInput": "材质 M_Test 性能怎么样",
+  "normalizer": {
+    "normalizationStatus": "unsupported",
+    "reasonCodes": [
+      "UNSUPPORTED_NAMED_ENTITY_TARGET"
+    ],
+    "unresolvedConcepts": [
+      "named_material_target:M_Test"
+    ]
+  },
+  "normalizedIntent": null,
+  "routeDecision": null,
+  "executionAllowed": false,
+  "integrationReasonCodes": [
+    "UNSUPPORTED_INTENT_NOT_ROUTED"
+  ],
+  "integrationGuardrails": {
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "routeTargetExecution": false,
+    "semanticMutation": false
+  }
+}

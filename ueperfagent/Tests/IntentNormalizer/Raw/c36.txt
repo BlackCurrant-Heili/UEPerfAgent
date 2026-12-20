@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "normalizationStatus": "unsupported",
+  "normalizedIntent": null,
+  "unresolvedConcepts": [
+    "named_material_target:M_Test"
+  ],
+  "reasonCodes": [
+    "UNSUPPORTED_NAMED_ENTITY_TARGET"
+  ],
+  "normalizerGuardrails": {
+    "semanticNormalizationOnly": true,
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "finalRouteSelection": false,
+    "performanceJudgment": false
+  }
+}

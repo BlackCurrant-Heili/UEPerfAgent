@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "configType": "ue_csv_profiler_adapter_config",
+  "sourceType": "csv_profiler",
+  "adapterId": "ue_csv_profiler_v1",
+  "adapterVersion": 1,
+  "encoding": "utf-8-sig",
+  "delimiter": ",",
+  "frameIdentity": {
+    "mode": "column",
+    "columnName": "Frame",
+    "frameIdType": "csv_frame_index"
+  },
+  "columns": [
+    {
+      "columnName": "FrameTime",
+      "metricKey": "frame_time",
+      "metricFamily": "frame",
+      "measurementKind": "duration",
+      "rawUnit": "milliseconds",
+      "durationSemantic": "frame_total",
+      "required": true,
+      "sourceMetricKey": "FrameTime"
+    },
+    {
+      "columnName": "GameThread",
+      "metricKey": "game_thread",
+      "metricFamily": "game_thread",
+      "measurementKind": "duration",
+      "rawUnit": "milliseconds",
+      "durationSemantic": "sample",
+      "required": true,
+      "sourceMetricKey": "GameThread"
+    },
+    {
+      "columnName": "RenderThread",
+      "metricKey": "render_thread",
+      "metricFamily": "render_thread",
+      "measurementKind": "duration",
+      "rawUnit": "milliseconds",
+      "durationSemantic": "sample",
+      "required": true,
+      "sourceMetricKey": "RenderThread"
+    },
+    {
+      "columnName": "RHIThread",
+      "metricKey": "rhi_thread",
+      "metricFamily": "rhi_thread",
+      "measurementKind": "duration",
+      "rawUnit": "milliseconds",
+      "durationSemantic": "sample",
+      "required": true,
+      "sourceMetricKey": "RHIThread"
+    },
+    {
+      "columnName": "GPU",
+      "metricKey": "gpu",
+      "metricFamily": "gpu",
+      "measurementKind": "duration",
+      "rawUnit": "milliseconds",
+      "durationSemantic": "sample",
+      "required": false,
+      "sourceMetricKey": "GPU"
+    }
+  ]
+}

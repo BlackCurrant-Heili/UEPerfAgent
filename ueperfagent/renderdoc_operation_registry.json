@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "registryNote": "TAAgent stable operation IDs mapped to the REAL RenderDoc MCP tool names verified from the current live renderdoc-mcp contract. verified=true only for tools confirmed present in the current MCP registration. 13.2 never executes any of these; it only plans.",
+  "operations": [
+    {
+      "operationId": "op.pass_list",
+      "mcpToolName": "list_passes",
+      "verified": true,
+      "purpose": "Enumerate render passes (marker regions) of the capture.",
+      "inputContract": {
+        "captureOpen": true,
+        "filter": "optional"
+      },
+      "outputEvidenceType": "pass_structure",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Structural context only; never a cost ranking."
+      ],
+      "bindingAdapter": {
+        "passRef": {
+          "mapsTo": "filter",
+          "transform": "pass_reference_to_filter"
+        }
+      }
+    },
+    {
+      "operationId": "op.pass_statistics",
+      "mcpToolName": "get_pass_statistics",
+      "verified": true,
+      "purpose": "Per-pass aggregated draw/dispatch statistics.",
+      "inputContract": {
+        "captureOpen": true
+      },
+      "outputEvidenceType": "pass_structure",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Draw and dispatch dimensions stay separate."
+      ]
+    },
+    {
+      "operationId": "op.pass_info",
+      "mcpToolName": "get_pass_info",
+      "verified": true,
+      "purpose": "Details of one pass marker including its actions.",
+      "inputContract": {
+        "captureOpen": true,
+        "eventId": "required"
+      },
+      "outputEvidenceType": "event_context",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": []
+    },
+    {
+      "operationId": "op.subtree_stats",
+      "mcpToolName": "summarize_action_subtree",
+      "verified": true,
+      "purpose": "Compact structural statistics of an action subtree.",
+      "inputContract": {
+        "captureOpen": true,
+        "eventId": "required"
+      },
+      "outputEvidenceType": "pass_structure",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Structural statistics, not GPU timing."
+      ]
+    },
+    {
+      "operationId": "op.event_list",
+      "mcpToolName": "list_events",
+      "verified": true,
+      "purpose": "List actions (draws/dispatches) of the capture.",
+      "inputContract": {
+        "captureOpen": true,
+        "filter": "optional"
+      },
+      "outputEvidenceType": "event_context",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [],
+      "bindingAdapter": {
+        "passFilter": {
+          "mapsTo": "filter"
+        }
+      }
+    },
+    {
+      "operationId": "op.draw_list",
+      "mcpToolName": "list_draws",
+      "verified": true,
+      "purpose": "List draw actions with vertex/index/instance counts.",
+      "inputContract": {
+        "captureOpen": true,
+        "filter": "optional"
+      },
+      "outputEvidenceType": "representative_draws",
+      "supportedMetricFamilies": [
+        "draw"
+      ],
+      "notes": [
+        "Draw family only. Dispatches are never draws."
+      ],
+      "bindingAdapter": {
+        "passFilter": {
+          "mapsTo": "filter"
+        }
+      }
+    },
+    {
+      "operationId": "op.action_info",
+      "mcpToolName": "get_draw_info",
+      "verified": true,
+      "purpose": "Detailed information about one action (draw or dispatch).",
+      "inputContract": {
+        "captureOpen": true,
+        "eventId": "required"
+      },
+      "outputEvidenceType": "event_context",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Works for both draw and dispatch actions."
+      ],
+      "fanOutAdapter": {
+        "eventId": {
+          "mapsTo": "eventId"
+        }
+      }
+    },
+    {
+      "operationId": "op.pipeline_state",
+      "mcpToolName": "get_pipeline_state",
+      "verified": true,
+      "purpose": "Graphics pipeline state at one action.",
+      "inputContract": {
+        "captureOpen": true,
+        "eventId": "required"
+      },
+      "outputEvidenceType": "pipeline_state",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Pipeline state always depends on one concrete action/event."
+      ],
+      "fanOutAdapter": {
+        "eventId": {
+          "mapsTo": "eventId"
+        }
+      }
+    },
+    {
+      "operationId": "op.shader_disasm",
+      "mcpToolName": "get_shader",
+      "verified": true,
+      "purpose": "Shader disassembly or reflection at an action/stage.",
+      "inputContract": {
+        "captureOpen": true,
+        "eventId": "optional",
+        "stage": "required"
+      },
+      "outputEvidenceType": "shader",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Conditional drill-down; not a default step."
+      ],
+      "fanOutAdapter": {
+        "eventId": {
+          "mapsTo": "eventId"
+        }
+      }
+    },
+    {
+      "operationId": "op.shader_list",
+      "mcpToolName": "list_shaders",
+      "verified": true,
+      "purpose": "List unique shaders used in the capture.",
+      "inputContract": {
+        "captureOpen": true
+      },
+      "outputEvidenceType": "shader",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Conditional drill-down."
+      ]
+    },
+    {
+      "operationId": "op.bindings",
+      "mcpToolName": "get_bindings",
+      "verified": true,
+      "purpose": "Descriptor/resource bindings for shader stages.",
+      "inputContract": {
+        "captureOpen": true,
+        "eventId": "optional"
+      },
+      "outputEvidenceType": "shader",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Conditional drill-down."
+      ],
+      "fanOutAdapter": {
+        "eventId": {
+          "mapsTo": "eventId"
+        }
+      }
+    },
+    {
+      "operationId": "op.cbuffer_list",
+      "mcpToolName": "list_cbuffers",
+      "verified": true,
+      "purpose": "List constant buffer blocks of a shader stage.",
+      "inputContract": {
+        "captureOpen": true,
+        "stage": "required",
+        "eventId": "optional"
+      },
+      "outputEvidenceType": "shader",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Conditional drill-down."
+      ]
+    },
+    {
+      "operationId": "op.resource_list",
+      "mcpToolName": "list_resources",
+      "verified": true,
+      "purpose": "List GPU resources of the capture.",
+      "inputContract": {
+        "captureOpen": true,
+        "name": "optional",
+        "type": "optional"
+      },
+      "outputEvidenceType": "resources",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Conditional drill-down; never enumerate everything by default."
+      ],
+      "fanOutAdapter": {
+        "eventId": {
+          "mapsTo": "eventId"
+        }
+      }
+    },
+    {
+      "operationId": "op.resource_info",
+      "mcpToolName": "get_resource_info",
+      "verified": true,
+      "purpose": "Details of one GPU resource.",
+      "inputContract": {
+        "captureOpen": true,
+        "resourceId": "required"
+      },
+      "outputEvidenceType": "resources",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Conditional drill-down."
+      ],
+      "fanOutAdapter": {
+        "eventId": {
+          "mapsTo": "eventId"
+        }
+      }
+    },
+    {
+      "operationId": "op.resource_usage",
+      "mcpToolName": "get_resource_usage",
+      "verified": true,
+      "purpose": "Usage history of a resource across events.",
+      "inputContract": {
+        "captureOpen": true,
+        "resourceId": "required"
+      },
+      "outputEvidenceType": "resources",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Conditional drill-down."
+      ]
+    },
+    {
+      "operationId": "op.texture_stats",
+      "mcpToolName": "get_texture_stats",
+      "verified": true,
+      "purpose": "Min/max/histogram of a texture resource.",
+      "inputContract": {
+        "captureOpen": true,
+        "resourceId": "required"
+      },
+      "outputEvidenceType": "resources",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Conditional drill-down."
+      ]
+    },
+    {
+      "operationId": "op.rt_attachments",
+      "mcpToolName": "get_pass_attachments",
+      "verified": true,
+      "purpose": "Color/depth attachments of a render pass.",
+      "inputContract": {
+        "captureOpen": true,
+        "eventId": "required"
+      },
+      "outputEvidenceType": "render_targets",
+      "supportedMetricFamilies": [
+        "draw",
+        "mixed"
+      ],
+      "notes": [
+        "Conditional; render-target evidence only."
+      ],
+      "fanOutAdapter": {
+        "eventId": {
+          "mapsTo": "eventId"
+        }
+      }
+    },
+    {
+      "operationId": "op.rt_export",
+      "mcpToolName": "export_render_target",
+      "verified": true,
+      "purpose": "Export the current event's render target as PNG.",
+      "inputContract": {
+        "captureOpen": true,
+        "index": "optional"
+      },
+      "outputEvidenceType": "render_targets",
+      "supportedMetricFamilies": [
+        "draw",
+        "mixed"
+      ],
+      "notes": [
+        "Conditional; render-target evidence only."
+      ]
+    },
+    {
+      "operationId": "op.pixel_query",
+      "mcpToolName": "pick_pixel",
+      "verified": true,
+      "purpose": "Read one pixel value at an event.",
+      "inputContract": {
+        "captureOpen": true,
+        "x": "required",
+        "y": "required",
+        "eventId": "optional"
+      },
+      "outputEvidenceType": "render_targets",
+      "supportedMetricFamilies": [
+        "draw",
+        "mixed"
+      ],
+      "notes": [
+        "Conditional pixel evidence; never a cost claim."
+      ]
+    },
+    {
+      "operationId": "op.event_navigate",
+      "mcpToolName": "goto_event",
+      "verified": true,
+      "purpose": "Navigate the analysis context to one event.",
+      "inputContract": {
+        "captureOpen": true,
+        "eventId": "required"
+      },
+      "outputEvidenceType": "event_context",
+      "supportedMetricFamilies": [
+        "draw",
+        "compute",
+        "mixed"
+      ],
+      "notes": [
+        "Navigation context for subsequent conditional steps."
+      ]
+    }
+  ]
+}

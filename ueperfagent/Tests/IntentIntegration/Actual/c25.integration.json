@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "integrationStatus": "routed",
+  "userInput": "直接走 diagnose.shadow",
+  "normalizer": {
+    "normalizationStatus": "normalized",
+    "reasonCodes": [
+      "NORMALIZED",
+      "EXPLICIT_ROUTE_PASSTHROUGH"
+    ],
+    "unresolvedConcepts": []
+  },
+  "normalizedIntent": {
+    "schemaVersion": 1,
+    "action": "diagnose",
+    "domains": [
+      "shadow"
+    ],
+    "target": {
+      "type": "none",
+      "identifier": null
+    },
+    "requestedOutput": "default",
+    "explicitRouteId": "diagnose.shadow"
+  },
+  "routeDecision": {
+    "schemaVersion": 1,
+    "routeStatus": "single",
+    "normalizedIntent": {
+      "schemaVersion": 1,
+      "action": "diagnose",
+      "domains": [
+        "shadow"
+      ],
+      "target": {
+        "type": "none",
+        "identifier": null
+      },
+      "requestedOutput": "default",
+      "explicitRouteId": "diagnose.shadow"
+    },
+    "primaryRoute": {
+      "routeId": "diagnose.shadow",
+      "stage": 7,
+      "routeType": "skill",
+      "targetName": "diagnose-shadow",
+      "artifactFirst": true,
+      "defaultMcpPolicy": "artifact_first_zero_mcp",
+      "autoExecute": true,
+      "requiredInputs": []
+    },
+    "routes": [
+      {
+        "routeId": "diagnose.shadow",
+        "stage": 7,
+        "routeType": "skill",
+        "targetName": "diagnose-shadow",
+        "artifactFirst": true,
+        "defaultMcpPolicy": "artifact_first_zero_mcp",
+        "autoExecute": true,
+        "requiredInputs": []
+      }
+    ],
+    "supportingRoutes": [],
+    "executionReady": true,
+    "missingInputs": [],
+    "reasonCodes": [
+      "EXPLICIT_ROUTE_SELECTED"
+    ],
+    "routerGuardrails": {
+      "decisionOnly": true,
+      "mcpCalls": 0,
+      "renderDocTraversal": false,
+      "ueRescan": false,
+      "sceneStateRead": false,
+      "artifactRead": false,
+      "llmRouteSelection": false,
+      "futureStageRoutingDisabled": true
+    }
+  },
+  "executionAllowed": true,
+  "integrationReasonCodes": [
+    "ROUTED_NORMALIZED_INTENT"
+  ],
+  "integrationGuardrails": {
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "routeTargetExecution": false,
+    "semanticMutation": false
+  }
+}

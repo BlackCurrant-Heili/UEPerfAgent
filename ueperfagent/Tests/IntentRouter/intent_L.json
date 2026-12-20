@@ -1,0 +1,7 @@
+{
+  "action": "diagnose",
+  "domains": [
+    "shadow",
+    "foliage"
+  ]
+}

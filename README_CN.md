@@ -1,0 +1,120 @@
+# UEPerfAgent — 只读 Unreal 性能诊断工具
+
+UEPerfAgent 是一套**只读**的 Unreal Engine 性能诊断工具链 + 确定性分析 Agent。
+它采集场景结构、CSV/Insights 时序、GPU Pass 成本，运行冻结规则引擎与规则式
+知识库，产出定量诊断与优化建议。**它不是训练出的 AI 模型**——规则引擎是确定性
+三值逻辑，知识库是证据驱动的映射表。
+
+> **仅只读。** 本发布**不含** Mutation / Rollback / 写入路径，绝不修改关卡、
+> 不 SavePackage、不修改冻结 Policy。
+
+---
+
+## 1. 组件
+
+| 组件 | 路径 | 说明 |
+|---|---|---|
+| UE 插件 | `plugins/TAAgentTools` | 只读工具集：场景渲染、时序采集、基准相机、Profiling、对象归属、运行时上下文 |
+| Python 工具链 | `ueperfagent` | MCP HTTP 桥、编排器、Provider、冻结规则引擎、知识库、Agent |
+| MCP 客户端模板 | `mcp/mcp_config_template.json` | Unreal MCP + RenderDoc MCP 客户端配置 |
+| 配置 | `config/taagent_config.json` | 默认路径（引擎根、MCP、输出） |
+| 脚本 | `install.ps1`、`check_environment.ps1` | 安装 + 环境检查 |
+
+## 2. 前置环境
+
+- **Windows 10/11** + **PowerShell 5.1+**。
+- **Python 3.10+**（仅标准库，无第三方包）。
+- **Unreal Engine 5.x** 编辑器，需可用/启用引擎插件：`ModelContextProtocol`、
+  `AllToolsets`、`ToolsetRegistry`、`RenderDocPlugin`、`PCG`。
+  > **从源码编译插件需要完整引擎构建**：引擎须含 `Engine/Restricted/NotForLicensees`
+  >（AutoRTFM/ClangRTFM 工具链）。缺失该受限内容的不完整源码构建无法编译任何 C++ 插件。
+- **Visual Studio 2022**（C++ 游戏开发工作负载，用于编译插件）+ **.NET SDK**。
+- **RenderDoc**（可选）——仅 RenderDoc 取证需要，`renderdoc-mcp` 由你自行提供。
+
+## 3. 安装
+
+```powershell
+cd UEPerfAgent
+.\install.ps1 -ProjectPath "G:\MyProjects\MyGame" -EnginePath "F:\UE_5.5"
+```
+
+安装会：复制 `plugins/TAAgentTools` → `<Project>/plugins/TAAgentTools`、复制
+`ueperfagent` → `<Project>/ueperfagent`、在 `<Project>.uproject` 启用所需引擎
+插件、并写入含引擎路径的 `taagent_config.json`。
+
+然后**用 Unreal 编辑器打开项目**——首次打开会编译插件，并在
+`http://127.0.0.1:8000/mcp` 启动 MCP HTTP 服务。诊断期间保持编辑器打开。
+
+## 4. MCP 服务配置
+
+**Unreal MCP 由编辑器承载**（`ModelContextProtocol` 插件），无需单独启动进程：
+
+```json
+{ "mcpServers": { "unreal-mcp": { "type": "http", "url": "http://127.0.0.1:8000/mcp" } } }
+```
+
+**RenderDoc MCP**（`renderdoc-mcp`）是独立的 stdio 可执行程序，由你自行构建/安装
+（第三方，见 §8），仅 RenderDoc 取证路径使用（可选）。
+
+```json
+{ "mcpServers": { "renderdoc-mcp": { "type": "stdio", "command": "<path>/renderdoc-mcp.exe", "args": [] } } }
+```
+
+合并模板见 `mcp/mcp_config_template.json`。
+
+## 5. 环境检查
+
+```powershell
+.\check_environment.ps1 -ProjectPath "G:\MyProjects\MyGame" -EnginePath "F:\UE_5.5"
+```
+
+## 6. 使用
+
+### 6.1 一键现场诊断
+
+```powershell
+cd G:\MyProjects\MyGame\ueperfagent\stage21_2
+python run_taagent_diagnostic.py --task full_diagnosis --mode live `
+  --csv-seconds 3 --insights-seconds 6 --target-fps 60 `
+  --output-base "G:\MyProjects\MyGame\Saved\UEPerfAgent\runs"
+```
+
+### 6.2 自然语言诊断（Agent CLI）
+
+```powershell
+cd G:\MyProjects\MyGame\ueperfagent
+python run_agent.py --query "为什么 BasePass 比较重？" --mode live
+```
+
+### 6.3 历史回放（SHA 校验，不搬旧结论）
+
+```powershell
+python run_taagent_diagnostic.py --task full_diagnosis --mode replay `
+  --manifest "<run_dir>" --target-fps 120
+```
+
+### 6.4 路径配置
+
+`ueperfagent/taagent_config.py` 读取优先级：环境变量 → `taagent_config.json` →
+派生默认。环境变量：`TAAGENT_UNREALINSIGHTS_EXE`、`TAAGENT_UE_ENGINE_ROOT`、
+`TAAGENT_MCP_BASE_URL`、`TAAGENT_MCP_PORT`、`TAAGENT_MCP_URL_PATH`、
+`TAAGENT_OUTPUT_BASE`。
+
+## 7. 示例
+
+见 `examples/`。
+
+## 8. 许可与第三方依赖
+
+UEPerfAgent 按现状提供，用于性能诊断。需你自行安装/核验的第三方依赖：
+
+- **Unreal Engine**（Epic）——引擎 + UnrealInsights.exe。
+- **RenderDoc** + **renderdoc-mcp**——可选，用于 RenderDoc 取证，本仓库不分发。
+- 不捆绑任何第三方 Python 包。
+
+## 9. 已知限制
+
+- **对象级 GPU 归因 UNKNOWN**：工具产出的是*结构级*（Pass/类级）候选，不是已验证
+  的逐对象 GPU 归因。
+- **GPU 瓶颈不自动验证**（需受控 A/B 实验）。
+- 仅只读：无 Mutation、无 Rollback、无 SavePackage。

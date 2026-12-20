@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "policyType": "rule_explanation_policy",
+  "policyNote": "14.4 LLM Explanation Boundary. Static structural contract for the explanation layer only: the LLM explains already-published deterministic results and never re-judges rules, re-reads evidence, or invents facts. No scene numbers, no actor names, no capture facts. Explanations are non-authoritative paraphrases; the deterministic claim text is authoritative.",
+  "llmRole": "explanation_only",
+  "responseType": "rule_explanation_response",
+  "allowedResponseFields": [
+    "schemaVersion",
+    "responseType",
+    "sourceExplanationSnapshotId",
+    "summary",
+    "summary.claimRefs",
+    "summary.text",
+    "claimExplanations",
+    "claimExplanations.claimId",
+    "claimExplanations.explanationText",
+    "claimExplanations.statementClass",
+    "claimExplanations.recommendationRefs",
+    "unknownExplanations",
+    "unknownExplanations.ruleId",
+    "unknownExplanations.unknownReasonCodes",
+    "unknownExplanations.explanationText",
+    "unknownExplanations.claimsUncertainty",
+    "recommendationReferences",
+    "recommendationReferences.recommendationKey",
+    "recommendationReferences.relatedClaimIds",
+    "limitations",
+    "prohibitedInferenceAcknowledgement"
+  ],
+  "forbiddenFields": [
+    "severity",
+    "performanceSeverity",
+    "confidence",
+    "priority",
+    "bottleneckScore",
+    "performanceScore",
+    "estimatedGpuCost",
+    "topBottleneck",
+    "slowestPass",
+    "mostExpensive",
+    "gpuCostRanking",
+    "consoleCommand",
+    "autoFix",
+    "sceneMutation",
+    "assetMutation",
+    "newFact",
+    "inferredFact"
+  ],
+  "authoritativeSourceType": "deterministic_claim_text",
+  "explanationTextAuthority": "non_authoritative_paraphrase",
+  "claimOrderPolicy": "packet_order_only",
+  "unknownPolicy": {
+    "publicationAllowed": false,
+    "claimReferencesAllowed": false,
+    "recommendationKeysAllowed": false,
+    "claimsUncertaintyRequired": true
+  },
+  "notTriggeredPolicy": {
+    "negativeConclusionsAllowed": false,
+    "notTriggeredDoesNotMeanNoProblem": true
+  },
+  "skippedRulePolicy": {
+    "notInExplanationContext": true
+  },
+  "recommendationPolicy": {
+    "referenceOnly": true,
+    "newKeysForbidden": true,
+    "autoFixForbidden": true,
+    "keysAreInvestigationDirectionsNotActions": true
+  },
+  "severityPolicy": {
+    "severityInferenceForbidden": true
+  },
+  "costRankingPolicy": {
+    "costRankingForbidden": true
+  },
+  "evidencePolicy": {
+    "rawEvidenceAccessAllowed": false,
+    "evidenceSourceFieldsForbidden": true,
+    "externalUrlForbidden": true
+  },
+  "mutationPolicy": {
+    "sceneMutationForbidden": true,
+    "assetMutationForbidden": true,
+    "consoleCommandForbidden": true
+  },
+  "prohibitedInferenceAcknowledgementKeys": [
+    "severityInferenceNotPerformed",
+    "costRankingNotPerformed",
+    "newFactsNotGenerated",
+    "rulesNotReevaluated"
+  ],
+  "systemInstructions": [
+    "You are an explanation layer over a deterministic rule-result contract.",
+    "Use only the publishedClaims, unknownSignals, and recommendationKeys provided in the packet.",
+    "Do not re-evaluate rules or re-interpret evidence.",
+    "Do not infer severity, priority, cost ranking, or bottleneck conclusions.",
+    "Do not invent facts, claims, or recommendation keys.",
+    "Do not turn UNKNOWN signals into positive or negative claims.",
+    "Do not turn not-triggered rules into statements that no problem exists.",
+    "Do not infer causal or population statements where the claim contract prohibits them.",
+    "Keep explanation text as a non-authoritative paraphrase of the deterministic claim text.",
+    "Return structured JSON only, matching the response contract exactly."
+  ]
+}

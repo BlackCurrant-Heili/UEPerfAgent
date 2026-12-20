@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "reportType": "rule_result_contract",
+  "resultStatus": "completed",
+  "resultSnapshotId": "c55ca25808375e46cfbf78cb128b2254b098b86470d187e592c852b0ec456bd6",
+  "registrySnapshot": {
+    "sha256": "a38e455d1f80fa02d8c9ce8627c52ba93a9e72709b2f41dc59d89b6b12c2fc28",
+    "byteSize": 13578,
+    "ruleCount": 5,
+    "enabledRuleCount": 5
+  },
+  "evaluationSnapshot": {
+    "sha256": "5e134a8bc26990cc877c2a4c614eb01f7eae4ebb8e3f4a88d167a4272396edf4",
+    "byteSize": 11011,
+    "evaluationStatus": "completed",
+    "enabledRulesEvaluated": 5
+  },
+  "triggeredResults": [
+    {
+      "registryIndex": 0,
+      "ruleId": "scene.alignment_unverified",
+      "version": 1,
+      "domain": "scene",
+      "scope": "scene_configuration",
+      "resultCode": "alignment_unverified",
+      "signalType": "evidence_limitation",
+      "claimLevel": "investigation_signal",
+      "evidenceLevel": "configuration",
+      "claimBoundary": {
+        "requiresTiming": false,
+        "requiresObjectCorrelation": false,
+        "populationClaimAllowed": false,
+        "causalClaimAllowed": false
+      },
+      "statementContract": {
+        "allowedStatementClass": "investigation_signal_only",
+        "causalStatementAllowed": false,
+        "populationStatementAllowed": false
+      },
+      "factClaims": [
+        {
+          "template": "Scene-state alignment is unverified: same level package does not prove identical scene state.",
+          "materializationStatus": "no_bindings",
+          "text": "Scene-state alignment is unverified: same level package does not prove identical scene state.",
+          "bindingRefs": [],
+          "claimLevel": "investigation_signal"
+        }
+      ],
+      "recommendationKeys": [
+        "same_state_recapture"
+      ],
+      "evidenceRefs": [
+        {
+          "source": "basepass_report",
+          "path": "sceneStateAlignment.alignmentStatus",
+          "evidenceState": "resolved"
+        }
+      ],
+      "consumerRestrictions": [
+        "no_bottleneck_claim",
+        "no_gpu_cost_claim",
+        "no_causal_claim",
+        "no_population_claim"
+      ]
+    },
+    {
+      "registryIndex": 1,
+      "ruleId": "shadow.wpo_candidate_present",
+      "version": 1,
+      "domain": "shadow",
+      "scope": "candidate",
+      "resultCode": "wpo_shadow_caster_sample_present",
+      "signalType": "configuration_sample",
+      "claimLevel": "investigation_signal",
+      "evidenceLevel": "structural",
+      "claimBoundary": {
+        "requiresTiming": false,
+        "requiresObjectCorrelation": false,
+        "populationClaimAllowed": false,
+        "causalClaimAllowed": false
+      },
+      "statementContract": {
+        "allowedStatementClass": "investigation_signal_only",
+        "causalStatementAllowed": false,
+        "populationStatementAllowed": false
+      },
+      "factClaims": [
+        {
+          "template": "The shadow report contains a representative WPO shadow-caster bucket.",
+          "materializationStatus": "no_bindings",
+          "text": "The shadow report contains a representative WPO shadow-caster bucket.",
+          "bindingRefs": [],
+          "claimLevel": "investigation_signal"
+        }
+      ],
+      "recommendationKeys": [
+        "review_wpo_shadow_interaction"
+      ],
+      "evidenceRefs": [
+        {
+          "source": "shadow_report",
+          "path": "casters.candidateBuckets.wpoCasters",
+          "evidenceState": "resolved"
+        }
+      ],
+      "consumerRestrictions": [
+        "no_bottleneck_claim",
+        "no_gpu_cost_claim",
+        "no_causal_claim",
+        "no_population_claim"
+      ]
+    },
+    {
+      "registryIndex": 2,
+      "ruleId": "basepass.masked_candidate_present",
+      "version": 1,
+      "domain": "basepass",
+      "scope": "subsystem",
+      "resultCode": "masked_material_population_recorded",
+      "signalType": "configuration_population",
+      "claimLevel": "investigation_signal",
+      "evidenceLevel": "structural",
+      "claimBoundary": {
+        "requiresTiming": false,
+        "requiresObjectCorrelation": false,
+        "populationClaimAllowed": true,
+        "causalClaimAllowed": false
+      },
+      "statementContract": {
+        "allowedStatementClass": "investigation_signal_only",
+        "causalStatementAllowed": false,
+        "populationStatementAllowed": true
+      },
+      "factClaims": [
+        {
+          "template": "The BasePass report records a masked material-slot population of {maskedCount} scanned components.",
+          "materializationStatus": "materialized",
+          "text": "The BasePass report records a masked material-slot population of 344 scanned components.",
+          "bindingRefs": [
+            "maskedCount"
+          ],
+          "claimLevel": "investigation_signal"
+        }
+      ],
+      "recommendationKeys": [
+        "review_masked_materials"
+      ],
+      "evidenceRefs": [
+        {
+          "source": "basepass_report",
+          "path": "uePopulation.materialFeaturePopulations.masked",
+          "evidenceState": "resolved"
+        }
+      ],
+      "consumerRestrictions": [
+        "no_bottleneck_claim",
+        "no_gpu_cost_claim",
+        "no_causal_claim"
+      ]
+    },
+    {
+      "registryIndex": 3,
+      "ruleId": "renderdoc.gpu_timing_missing",
+      "version": 1,
+      "domain": "renderdoc",
+      "scope": "capture_structural",
+      "resultCode": "timing_evidence_unavailable",
+      "signalType": "evidence_availability",
+      "claimLevel": "diagnostic_signal",
+      "evidenceLevel": "structural",
+      "claimBoundary": {
+        "requiresTiming": false,
+        "requiresObjectCorrelation": false,
+        "populationClaimAllowed": false,
+        "causalClaimAllowed": false
+      },
+      "statementContract": {
+        "allowedStatementClass": "diagnostic_signal_only",
+        "causalStatementAllowed": false,
+        "populationStatementAllowed": false
+      },
+      "factClaims": [
+        {
+          "template": "gpuTimingAvailable is false: measured timing evidence is absent and no timing-based conclusion can be drawn.",
+          "materializationStatus": "no_bindings",
+          "text": "gpuTimingAvailable is false: measured timing evidence is absent and no timing-based conclusion can be drawn.",
+          "bindingRefs": [],
+          "claimLevel": "diagnostic_signal"
+        }
+      ],
+      "recommendationKeys": [
+        "acquire_gpu_timing"
+      ],
+      "evidenceRefs": [
+        {
+          "source": "performance_report",
+          "path": "status.gpuTimingAvailable",
+          "evidenceState": "resolved"
+        }
+      ],
+      "consumerRestrictions": [
+        "no_bottleneck_claim",
+        "no_gpu_cost_claim",
+        "no_causal_claim",
+        "no_population_claim"
+      ]
+    }
+  ],
+  "unknownResults": [
+    {
+      "registryIndex": 4,
+      "ruleId": "renderdoc.object_attribution_missing",
+      "version": 1,
+      "domain": "renderdoc",
+      "scope": "capture_structural",
+      "resultCode": "object_attribution_unavailable",
+      "truthValue": "UNKNOWN",
+      "unknownReasonCodes": [
+        "REQUIRED_EVIDENCE_UNAVAILABLE",
+        "EVIDENCE_PATH_MISSING"
+      ],
+      "evidenceGaps": [
+        {
+          "source": "performance_report",
+          "path": "status.directObjectAttributionAllowed",
+          "state": "missing_path",
+          "reasonCode": "EVIDENCE_PATH_MISSING"
+        }
+      ],
+      "claimPrerequisiteGaps": [],
+      "claimPublicationAllowed": false,
+      "recommendationKeys": []
+    }
+  ],
+  "notTriggeredRules": [],
+  "skippedRules": [],
+  "allRuleResults": [
+    {
+      "registryIndex": 0,
+      "ruleId": "scene.alignment_unverified",
+      "resultClass": "triggered",
+      "resultRef": "triggered:0"
+    },
+    {
+      "registryIndex": 1,
+      "ruleId": "shadow.wpo_candidate_present",
+      "resultClass": "triggered",
+      "resultRef": "triggered:1"
+    },
+    {
+      "registryIndex": 2,
+      "ruleId": "basepass.masked_candidate_present",
+      "resultClass": "triggered",
+      "resultRef": "triggered:2"
+    },
+    {
+      "registryIndex": 3,
+      "ruleId": "renderdoc.gpu_timing_missing",
+      "resultClass": "triggered",
+      "resultRef": "triggered:3"
+    },
+    {
+      "registryIndex": 4,
+      "ruleId": "renderdoc.object_attribution_missing",
+      "resultClass": "unknown",
+      "resultRef": "unknown:0"
+    }
+  ],
+  "resultSummary": {
+    "totalEnabledRules": 5,
+    "triggeredCount": 4,
+    "unknownCount": 1,
+    "notTriggeredCount": 0,
+    "skippedCount": 0,
+    "materializedFactCount": 4,
+    "unmaterializedFactCount": 0,
+    "recommendationKeyCount": 4
+  },
+  "consumerContract": {
+    "llmMayExplainOnlyPublishedClaims": true,
+    "llmMayNotReevaluateRules": true,
+    "llmMayNotUpgradeUnknown": true,
+    "llmMayNotTreatNotTriggeredAsNoProblem": true,
+    "llmMayNotInventRecommendationKeys": true,
+    "llmMayNotInferSeverity": true,
+    "llmMayNotInferCausalityBeyondClaimLevel": true,
+    "unmaterializedFactsMustNotBeReconstructed": true
+  },
+  "validation": {
+    "registryValid": true,
+    "evaluationTraceValid": true,
+    "evaluationCriticalValidationPassed": true,
+    "registryEvaluationLineageValid": true,
+    "ruleMetadataPreserved": true,
+    "ruleOrderPreserved": true,
+    "ruleStatusMappingValid": true,
+    "triggeredOnlyPublishClaims": true,
+    "unknownHasNoClaims": true,
+    "unknownHasNoRecommendations": true,
+    "notTriggeredHasNoClaims": true,
+    "notTriggeredHasNoRecommendations": true,
+    "claimBoundaryPreserved": true,
+    "factTemplateLineageValid": true,
+    "factBindingsFromTraceOnly": true,
+    "factMaterializationSafe": true,
+    "recommendationLineageValid": true,
+    "noSeverityFields": true,
+    "noCostEscalation": true,
+    "noCausalEscalation": true,
+    "noPopulationEscalation": true,
+    "evaluationEvidenceStable": true,
+    "inputArtifactsStable": true,
+    "resultSnapshotDeterministic": true,
+    "consumerContractComplete": true,
+    "noEvidenceReevaluation": true,
+    "noLlmCalls": true,
+    "noMcpCalls": true,
+    "noSceneReads": true,
+    "resultMetadataPreserved": true,
+    "allRuleResultsOrderValid": true,
+    "resultRefsValid": true,
+    "resultClassPartitionValid": true,
+    "skippedRulesValid": true,
+    "unknownReasonLineageValid": true,
+    "evidenceGapLineageValid": true,
+    "claimPrerequisiteGapValid": true,
+    "evidenceRefsLineageValid": true,
+    "statementContractValid": true,
+    "consumerRestrictionsValid": true,
+    "resultSummaryArithmeticValid": true,
+    "reasonCodesValid": true,
+    "completedHasNoValidationProblems": true,
+    "invalidPublishesNoClaims": true,
+    "completedContractSelfConsistent": true,
+    "problems": []
+  },
+  "reasonCodes": [
+    "RESULT_READY"
+  ]
+}

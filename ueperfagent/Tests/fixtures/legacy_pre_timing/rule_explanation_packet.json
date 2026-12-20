@@ -1,0 +1,234 @@
+{
+  "explainOnlyContract": {
+    "llmRole": "explanation_only",
+    "newFactGenerationAllowed": false,
+    "newRecommendationKeyAllowed": false,
+    "rawEvidenceAccessAllowed": false,
+    "ruleReevaluationAllowed": false,
+    "severityInferenceAllowed": false
+  },
+  "explanationSnapshotId": "b22f4e16d3ece04d97237c24090e3b1483ecbc8cc5559902a133db2653ee4458",
+  "globalRestrictions": {
+    "llmMayExplainOnlyPublishedClaims": true,
+    "llmMayNotInferCausalityBeyondClaimLevel": true,
+    "llmMayNotInferSeverity": true,
+    "llmMayNotInventRecommendationKeys": true,
+    "llmMayNotReevaluateRules": true,
+    "llmMayNotTreatNotTriggeredAsNoProblem": true,
+    "llmMayNotUpgradeUnknown": true,
+    "unmaterializedFactsMustNotBeReconstructed": true
+  },
+  "notTriggeredRules": [],
+  "packetStatus": "ready",
+  "publishedClaims": [
+    {
+      "causalStatementAllowed": false,
+      "claimId": "scene.alignment_unverified.fact.0",
+      "claimLevel": "investigation_signal",
+      "consumerRestrictions": [
+        "no_bottleneck_claim",
+        "no_gpu_cost_claim",
+        "no_causal_claim",
+        "no_population_claim"
+      ],
+      "domain": "scene",
+      "populationStatementAllowed": false,
+      "recommendationKeys": [
+        "same_state_recapture"
+      ],
+      "resultCode": "alignment_unverified",
+      "ruleId": "scene.alignment_unverified",
+      "scope": "scene_configuration",
+      "statementClass": "investigation_signal_only",
+      "text": "Scene-state alignment is unverified: same level package does not prove identical scene state."
+    },
+    {
+      "causalStatementAllowed": false,
+      "claimId": "shadow.wpo_candidate_present.fact.0",
+      "claimLevel": "investigation_signal",
+      "consumerRestrictions": [
+        "no_bottleneck_claim",
+        "no_gpu_cost_claim",
+        "no_causal_claim",
+        "no_population_claim"
+      ],
+      "domain": "shadow",
+      "populationStatementAllowed": false,
+      "recommendationKeys": [
+        "review_wpo_shadow_interaction"
+      ],
+      "resultCode": "wpo_shadow_caster_sample_present",
+      "ruleId": "shadow.wpo_candidate_present",
+      "scope": "candidate",
+      "statementClass": "investigation_signal_only",
+      "text": "The shadow report contains a representative WPO shadow-caster bucket."
+    },
+    {
+      "causalStatementAllowed": false,
+      "claimId": "basepass.masked_candidate_present.fact.0",
+      "claimLevel": "investigation_signal",
+      "consumerRestrictions": [
+        "no_bottleneck_claim",
+        "no_gpu_cost_claim",
+        "no_causal_claim"
+      ],
+      "domain": "basepass",
+      "populationStatementAllowed": true,
+      "recommendationKeys": [
+        "review_masked_materials"
+      ],
+      "resultCode": "masked_material_population_recorded",
+      "ruleId": "basepass.masked_candidate_present",
+      "scope": "subsystem",
+      "statementClass": "investigation_signal_only",
+      "text": "The BasePass report records a masked material-slot population of 344 scanned components."
+    },
+    {
+      "causalStatementAllowed": false,
+      "claimId": "renderdoc.gpu_timing_missing.fact.0",
+      "claimLevel": "diagnostic_signal",
+      "consumerRestrictions": [
+        "no_bottleneck_claim",
+        "no_gpu_cost_claim",
+        "no_causal_claim",
+        "no_population_claim"
+      ],
+      "domain": "renderdoc",
+      "populationStatementAllowed": false,
+      "recommendationKeys": [
+        "acquire_gpu_timing"
+      ],
+      "resultCode": "timing_evidence_unavailable",
+      "ruleId": "renderdoc.gpu_timing_missing",
+      "scope": "capture_structural",
+      "statementClass": "diagnostic_signal_only",
+      "text": "gpuTimingAvailable is false: measured timing evidence is absent and no timing-based conclusion can be drawn."
+    }
+  ],
+  "reasonCodes": [
+    "PACKET_READY"
+  ],
+  "recommendationKeys": [
+    "same_state_recapture",
+    "review_wpo_shadow_interaction",
+    "review_masked_materials",
+    "acquire_gpu_timing"
+  ],
+  "reportType": "rule_explanation_packet",
+  "responseContract": {
+    "allowedResponseFields": [
+      "schemaVersion",
+      "responseType",
+      "sourceExplanationSnapshotId",
+      "summary",
+      "summary.claimRefs",
+      "summary.text",
+      "claimExplanations",
+      "claimExplanations.claimId",
+      "claimExplanations.explanationText",
+      "claimExplanations.statementClass",
+      "claimExplanations.recommendationRefs",
+      "unknownExplanations",
+      "unknownExplanations.ruleId",
+      "unknownExplanations.unknownReasonCodes",
+      "unknownExplanations.explanationText",
+      "unknownExplanations.claimsUncertainty",
+      "recommendationReferences",
+      "recommendationReferences.recommendationKey",
+      "recommendationReferences.relatedClaimIds",
+      "limitations",
+      "prohibitedInferenceAcknowledgement"
+    ],
+    "authoritativeSourceType": "deterministic_claim_text",
+    "claimOrderPolicy": "packet_order_only",
+    "explanationTextAuthority": "non_authoritative_paraphrase",
+    "forbiddenFields": [
+      "severity",
+      "performanceSeverity",
+      "confidence",
+      "priority",
+      "bottleneckScore",
+      "performanceScore",
+      "estimatedGpuCost",
+      "topBottleneck",
+      "slowestPass",
+      "mostExpensive",
+      "gpuCostRanking",
+      "consoleCommand",
+      "autoFix",
+      "sceneMutation",
+      "assetMutation",
+      "newFact",
+      "inferredFact"
+    ],
+    "prohibitedInferenceAcknowledgementKeys": [
+      "severityInferenceNotPerformed",
+      "costRankingNotPerformed",
+      "newFactsNotGenerated",
+      "rulesNotReevaluated"
+    ],
+    "responseType": "rule_explanation_response",
+    "systemInstructions": [
+      "You are an explanation layer over a deterministic rule-result contract.",
+      "Use only the publishedClaims, unknownSignals, and recommendationKeys provided in the packet.",
+      "Do not re-evaluate rules or re-interpret evidence.",
+      "Do not infer severity, priority, cost ranking, or bottleneck conclusions.",
+      "Do not invent facts, claims, or recommendation keys.",
+      "Do not turn UNKNOWN signals into positive or negative claims.",
+      "Do not turn not-triggered rules into statements that no problem exists.",
+      "Do not infer causal or population statements where the claim contract prohibits them.",
+      "Keep explanation text as a non-authoritative paraphrase of the deterministic claim text.",
+      "Return structured JSON only, matching the response contract exactly."
+    ]
+  },
+  "schemaVersion": 1,
+  "skippedRuleCount": 0,
+  "sourceHashes": {
+    "explanationPolicy": "f4861f7497398abac64d6e8e6251c1f0ed88740c5c8e4e089fb9240db3e86506",
+    "ruleResultContract": "9b2627357d3f42e6349fa4463595cf68915ff7ce23e953a0a2ec18a723d5d30d"
+  },
+  "sourceResultSnapshotId": "c55ca25808375e46cfbf78cb128b2254b098b86470d187e592c852b0ec456bd6",
+  "suppressedFactCount": 0,
+  "unknownSignals": [
+    {
+      "evidenceGaps": [
+        {
+          "path": "status.directObjectAttributionAllowed",
+          "reasonCode": "EVIDENCE_PATH_MISSING",
+          "source": "performance_report",
+          "state": "missing_path"
+        }
+      ],
+      "publicationAllowed": false,
+      "recommendationKeys": [],
+      "resultCode": "object_attribution_unavailable",
+      "ruleId": "renderdoc.object_attribution_missing",
+      "unknownReasonCodes": [
+        "REQUIRED_EVIDENCE_UNAVAILABLE",
+        "EVIDENCE_PATH_MISSING"
+      ]
+    }
+  ],
+  "validation": {
+    "claimOrderPreserved": true,
+    "claimRestrictionsPreserved": true,
+    "consumerContractExact": true,
+    "inputArtifactsStable": true,
+    "noLlmCalls": true,
+    "noMcpCalls": true,
+    "noRawEvidenceRead": true,
+    "noRuleReevaluation": true,
+    "noSceneReads": true,
+    "notTriggeredNotPublishedAsClaims": true,
+    "onlyMaterializedFactsPublished": true,
+    "policySemanticContractValid": true,
+    "problems": [],
+    "publishedClaimsTraceable": true,
+    "recommendationKeysTriggeredOnly": true,
+    "resultSnapshotBound": true,
+    "sourceConsumerContractValid": true,
+    "sourceCriticalValidationPassed": true,
+    "sourceResultContractValid": true,
+    "unknownsNotPublishedAsClaims": true
+  }
+}

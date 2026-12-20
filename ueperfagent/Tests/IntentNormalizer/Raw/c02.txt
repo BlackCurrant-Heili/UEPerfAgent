@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "normalizationStatus": "normalized",
+  "normalizedIntent": {
+    "schemaVersion": 1,
+    "action": "analyze",
+    "domains": [
+      "scene"
+    ],
+    "target": {
+      "type": "none",
+      "identifier": null
+    },
+    "requestedOutput": "default",
+    "explicitRouteId": null
+  },
+  "unresolvedConcepts": [],
+  "reasonCodes": [
+    "NORMALIZED",
+    "GENERIC_SCENE_INTENT"
+  ],
+  "normalizerGuardrails": {
+    "semanticNormalizationOnly": true,
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "finalRouteSelection": false,
+    "performanceJudgment": false
+  }
+}

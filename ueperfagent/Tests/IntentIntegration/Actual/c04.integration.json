@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "integrationStatus": "routed",
+  "userInput": "生成性能快照",
+  "normalizer": {
+    "normalizationStatus": "normalized",
+    "reasonCodes": [
+      "NORMALIZED"
+    ],
+    "unresolvedConcepts": []
+  },
+  "normalizedIntent": {
+    "schemaVersion": 1,
+    "action": "snapshot",
+    "domains": [
+      "scene"
+    ],
+    "target": {
+      "type": "none",
+      "identifier": null
+    },
+    "requestedOutput": "snapshot",
+    "explicitRouteId": null
+  },
+  "routeDecision": {
+    "schemaVersion": 1,
+    "routeStatus": "single",
+    "normalizedIntent": {
+      "schemaVersion": 1,
+      "action": "snapshot",
+      "domains": [
+        "scene"
+      ],
+      "target": {
+        "type": "none",
+        "identifier": null
+      },
+      "requestedOutput": "snapshot",
+      "explicitRouteId": null
+    },
+    "primaryRoute": {
+      "routeId": "scene.performance_snapshot",
+      "stage": 5,
+      "routeType": "artifact_workflow",
+      "targetName": "build_performance_snapshot",
+      "artifactFirst": false,
+      "defaultMcpPolicy": "none",
+      "autoExecute": true,
+      "requiredInputs": []
+    },
+    "routes": [
+      {
+        "routeId": "scene.performance_snapshot",
+        "stage": 5,
+        "routeType": "artifact_workflow",
+        "targetName": "build_performance_snapshot",
+        "artifactFirst": false,
+        "defaultMcpPolicy": "none",
+        "autoExecute": true,
+        "requiredInputs": []
+      }
+    ],
+    "supportingRoutes": [],
+    "executionReady": true,
+    "missingInputs": [],
+    "reasonCodes": [
+      "PERFORMANCE_SNAPSHOT"
+    ],
+    "routerGuardrails": {
+      "decisionOnly": true,
+      "mcpCalls": 0,
+      "renderDocTraversal": false,
+      "ueRescan": false,
+      "sceneStateRead": false,
+      "artifactRead": false,
+      "llmRouteSelection": false,
+      "futureStageRoutingDisabled": true
+    }
+  },
+  "executionAllowed": true,
+  "integrationReasonCodes": [
+    "ROUTED_NORMALIZED_INTENT"
+  ],
+  "integrationGuardrails": {
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "routeTargetExecution": false,
+    "semanticMutation": false
+  }
+}

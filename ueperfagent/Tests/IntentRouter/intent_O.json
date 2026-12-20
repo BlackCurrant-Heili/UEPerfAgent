@@ -1,0 +1,10 @@
+{
+  "action": "diagnose",
+  "domains": [
+    "shadow"
+  ],
+  "target": {
+    "type": "selected_actor",
+    "identifier": null
+  }
+}

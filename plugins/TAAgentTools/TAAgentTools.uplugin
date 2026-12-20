@@ -1,0 +1,24 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "TAAgentTools",
+	"Description": "",
+	"Category": "Other",
+	"CreatedBy": "wangxuecheng",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+ 	 {
+ 	   "Name": "TAAgentTools",
+ 	   "Type": "Editor",
+	    "LoadingPhase": "PostEngineInit"
+	  }
+	]
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "normalizationStatus": "partial",
+  "normalizedIntent": {
+    "schemaVersion": 1,
+    "action": "diagnose",
+    "domains": [
+      "shadow"
+    ],
+    "target": {
+      "type": "none",
+      "identifier": null
+    },
+    "requestedOutput": "default",
+    "explicitRouteId": null
+  },
+  "unresolvedConcepts": [
+    "lumen"
+  ],
+  "reasonCodes": [
+    "NORMALIZED",
+    "PARTIAL_UNSUPPORTED_CONCEPT"
+  ],
+  "normalizerGuardrails": {
+    "semanticNormalizationOnly": true,
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "finalRouteSelection": false,
+    "performanceJudgment": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "normalizationStatus": "unsupported",
+  "normalizedIntent": null,
+  "unresolvedConcepts": [
+    "lumen"
+  ],
+  "reasonCodes": [
+    "UNSUPPORTED_SPECIALIZED_DOMAIN"
+  ],
+  "normalizerGuardrails": {
+    "semanticNormalizationOnly": true,
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "finalRouteSelection": false,
+    "performanceJudgment": false
+  }
+}

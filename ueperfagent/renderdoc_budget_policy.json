@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "policyNote": "Tool-call COST control policy, not a performance threshold. Numbers are centralized here (never in Python). investigationPriority maps to investigation budget, never to severity.",
+  "globalHardCallBudget": 24,
+  "perCandidateHardCallBudget": {
+    "high": 10,
+    "medium": 6,
+    "low": 4
+  },
+  "representativeSamplesPerBranch": {
+    "high": 2,
+    "medium": 1,
+    "low": 1
+  },
+  "baselineSamplesPerBranch": 1,
+  "conditionalDeepDive": {
+    "autoExecuteByDefault": false,
+    "maxShaderSamplesPerBranch": 1,
+    "maxResourceSamplesPerBranch": 1,
+    "maxRenderTargetSamplesPerBranch": 1,
+    "maxMeshDispatchSamplesPerBranch": 1
+  },
+  "samplingPolicy": "stable_even_spread",
+  "samplingPolicyNote": "Deterministic quantile positions are defined HERE (single source of truth); never recomputed in Python.",
+  "samplingPositions": {
+    "1": [
+      0.5
+    ],
+    "2": [
+      0.25,
+      0.75
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "integrationStatus": "routed",
+  "userInput": "草和阴影都有问题",
+  "normalizer": {
+    "normalizationStatus": "normalized",
+    "reasonCodes": [
+      "NORMALIZED",
+      "MULTI_SUPPORTED_DOMAIN"
+    ],
+    "unresolvedConcepts": []
+  },
+  "normalizedIntent": {
+    "schemaVersion": 1,
+    "action": "diagnose",
+    "domains": [
+      "foliage",
+      "shadow"
+    ],
+    "target": {
+      "type": "none",
+      "identifier": null
+    },
+    "requestedOutput": "default",
+    "explicitRouteId": null
+  },
+  "routeDecision": {
+    "schemaVersion": 1,
+    "routeStatus": "multi",
+    "normalizedIntent": {
+      "schemaVersion": 1,
+      "action": "diagnose",
+      "domains": [
+        "shadow",
+        "foliage"
+      ],
+      "target": {
+        "type": "none",
+        "identifier": null
+      },
+      "requestedOutput": "default",
+      "explicitRouteId": null
+    },
+    "primaryRoute": null,
+    "routes": [
+      {
+        "routeId": "diagnose.shadow",
+        "stage": 7,
+        "routeType": "skill",
+        "targetName": "diagnose-shadow",
+        "artifactFirst": true,
+        "defaultMcpPolicy": "artifact_first_zero_mcp",
+        "autoExecute": true,
+        "requiredInputs": []
+      },
+      {
+        "routeId": "diagnose.foliage",
+        "stage": 8,
+        "routeType": "skill",
+        "targetName": "diagnose-foliage",
+        "artifactFirst": true,
+        "defaultMcpPolicy": "artifact_first_zero_mcp",
+        "autoExecute": true,
+        "requiredInputs": []
+      }
+    ],
+    "supportingRoutes": [],
+    "executionReady": true,
+    "missingInputs": [],
+    "reasonCodes": [
+      "MULTI_SUBSYSTEM"
+    ],
+    "routerGuardrails": {
+      "decisionOnly": true,
+      "mcpCalls": 0,
+      "renderDocTraversal": false,
+      "ueRescan": false,
+      "sceneStateRead": false,
+      "artifactRead": false,
+      "llmRouteSelection": false,
+      "futureStageRoutingDisabled": true
+    }
+  },
+  "executionAllowed": true,
+  "integrationReasonCodes": [
+    "ROUTED_NORMALIZED_INTENT"
+  ],
+  "integrationGuardrails": {
+    "mcpCalls": 0,
+    "sceneStateRead": false,
+    "artifactRead": false,
+    "renderDocTraversal": false,
+    "routeTargetExecution": false,
+    "semanticMutation": false
+  }
+}

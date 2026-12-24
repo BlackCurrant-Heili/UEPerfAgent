@@ -1,6 +1,7 @@
 {
   "ueEngineRoot": "",
   "unrealInsightsExe": "",
+  "renderdocMcpExe": "",
   "mcpBaseUrl": "http://127.0.0.1",
   "mcpPort": 8000,
   "mcpUrlPath": "/mcp",

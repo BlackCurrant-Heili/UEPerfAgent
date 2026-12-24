@@ -16,6 +16,7 @@ READ_ONLY_TOOLS = frozenset({
     "translucency_summary", "csv_timing", "insights_trace", "native_export",
     "gpu_pass_analysis", "rule_evaluation", "renderdoc_drilldown",
     "case_retrieval", "find_actors", "find_object_mapping", "frame_budget",
+    "renderdoc_forensics",
 })
 
 # Mutation tools that must NEVER appear in a plan.
@@ -45,9 +46,15 @@ def plan_tasks(intent, max_steps=12):
 
     if "object" in domains:
         # Object-focused: query the structural Component->Actor->Mesh->Material
-        # mapping FIRST; never a full capture.
+        # mapping FIRST; never a full capture. Optionally add a RenderDoc
+        # drilldown plan + forensics execution when a capture path is supplied.
         add("object_query", "find_object_mapping", ["scene_summary"])
         add("rule_evaluation", "rule_evaluation", ["scene_summary"])
+        add("renderdoc_drilldown", "renderdoc_drilldown", ["object_query"],
+            required=False, optional=True)
+        if intent.get("renderdocCapture"):
+            add("renderdoc_forensics", "renderdoc_forensics",
+                ["renderdoc_drilldown"], required=False, optional=True)
         add("report", None, ["rule_evaluation", "object_query"])
         return _cap(steps, max_steps)
 

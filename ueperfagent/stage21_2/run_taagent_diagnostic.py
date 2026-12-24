@@ -366,8 +366,12 @@ def replay_full_diagnosis(run_dir, target_fps=None):
             with open(path, encoding="utf-8") as f:
                 evidence[eid] = json.load(f)
 
-    # 3. Regenerate the frozen rule engine over the verified evidence.
-    o.build_evidence_artifacts(evidence, run_dir)
+    # 3. Regenerate the frozen rule engine over the VERIFIED evidence. The
+    #    derived report artifacts (shadow_report.json / basepass_report.json /
+    #    performance_report.json) are already present and SHA-verified by step 1.
+    #    Do NOT overwrite them here: build_evidence_artifacts would rewrite those
+    #    files, clobbering historical evidence. The rule engine reads the
+    #    original SHA-verified files directly.
     rule_trace = o.evaluate_rules_frozen(run_dir)
     evidence["rule_evaluation"] = rule_trace
 

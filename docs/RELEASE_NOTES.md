@@ -1,5 +1,27 @@
 # UEPerfAgent Release Notes
 
+## v1.1.0-alpha — Draw-Level GPU Profiling & Mesh-Level Attribution
+
+主要新增：
+
+1. **Draw Call 级 GPU Duration**：通过 renderdoc-mcp `GPU Duration` 计数器获取逐 Draw 真实回放耗时（非 CPU 时间）。
+2. **RenderDoc MCP 自动深入取证**：`renderdoc_mcp_client.py`（stdio JSON-RPC 客户端）+ `renderdoc_forensics_executor.py`（open→markers→draws→counters→pipeline 取证链）。
+3. **网格/材质级绘制关联**：基于引擎既有 `r.ShowMaterialDrawEvents`（无需修改引擎核心）的 `MaterialRenderProxyName + ResourceName` 标记，建立 Draw→对象关联。
+4. **C++ 对象身份 SchemaVersion=2**：新增 `PrimitiveComponentId`、`ActorLabel`、`ComponentPath`、材质覆盖 vs 默认区分、Section/LOD、实例区间。
+5. **对象成本分类**：`object_cost_analysis.py` 区分 Direct / Shared / Estimated / Indirect / Unknown，禁止把 Pass 总耗时赋给单对象、禁止共享 Draw 重复累计。
+6. **自然语言对象诊断集成**：`run_agent.py` 支持「分析选中的 Actor」等对象域查询。
+7. **修复**：动态调查执行链（CPU 重复采集 / GPU 旧证据）、Evidence Manifest 回放（派生产物未登记）。
+
+**明确边界**：
+
+- 不需要修改 UE 引擎核心（本轮补丁已回退）。
+- **唯一组件级精确归因仍未实现**（`ResourceName` 无 setter、无既有标记携带 PrimitiveComponentId；需引擎补丁）。
+- 共享 Mesh 不得强行归属到具体 Actor（分类 SHARED_MESH / UNKNOWN）。
+- Nanite、Lumen、VSM 的完整对象级成本仍不可用。
+- RenderDoc Replay Timing ≠ 原始 Insights Timing，禁止混加。
+- 当前没有证据证明具体量化优化收益。
+- 公开版本不提供生产 Mutation / Rollback。
+
 ## 版本兼容性
 
 | 组件 | 要求 | 说明 |

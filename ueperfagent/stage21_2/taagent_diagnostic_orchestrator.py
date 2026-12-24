@@ -123,6 +123,20 @@ def _sha256_bytes(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+# Evidence provenance class. Raw evidence is the only thing whose SHA may
+# NEVER be relaxed; derived / report artifacts are SHA-verified identically
+# but carry a distinct class so consumers (and audits) can tell them apart
+# from the raw capture inputs.
+_EVIDENCE_CLASS_BY_ORIGIN = {
+    "LIVE_CAPTURE": "raw",
+    "DERIVED_ANALYSIS": "derived",
+}
+
+
+def _default_evidence_class(origin):
+    return _EVIDENCE_CLASS_BY_ORIGIN.get(origin, "derived")
+
+
 class EvidenceStore(object):
     """Per-run evidence directory + manifest (SHA-indexed, task-local reuse)."""
 
@@ -133,7 +147,8 @@ class EvidenceStore(object):
         self.records = []
 
     def register(self, evidence_id, result, tool_id, origin="LIVE_CAPTURE",
-                 world=None, editor_instance_id=None, source_tool_version=None):
+                 world=None, editor_instance_id=None, source_tool_version=None,
+                 evidence_class=None):
         canonical = json.dumps(result, ensure_ascii=False, sort_keys=True).encode("utf-8")
         path = os.path.join(self.run_dir, evidence_id + ".json")
         with open(path, "w", encoding="utf-8") as f:
@@ -150,9 +165,45 @@ class EvidenceStore(object):
             "runId": self.run_id,
             "capturedAt": datetime.datetime.now(datetime.timezone.utc)
             .strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "evidenceOrigin": origin, "world": world,
+            "evidenceOrigin": origin,
+            "evidenceClass": evidence_class or _default_evidence_class(origin),
+            "world": world,
             "editorInstanceId": editor_instance_id,
             "validationStatus": "pending",
+        }
+        self.records.append(rec)
+        return rec
+
+    def register_file(self, evidence_id, path, tool_id, origin="DERIVED_ANALYSIS",
+                      evidence_class=None, world=None, editor_instance_id=None,
+                      source_tool_version=None):
+        """Register an already-written evidence file (e.g. a derived report
+        artifact produced by build_evidence_artifacts) into the manifest WITHOUT
+        rewriting it, so a normal live run's derived artifacts are trusted for
+        replay instead of being rejected as unregistered."""
+        with open(path, "rb") as f:
+            file_bytes = f.read()
+        canonical_sha = None
+        try:
+            content = json.loads(file_bytes.decode("utf-8"))
+            canonical_sha = _sha256_bytes(
+                json.dumps(content, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            canonical_sha = None
+        rec = {
+            "evidenceId": evidence_id, "sourceTool": tool_id,
+            "rawSha256": _sha256_bytes(file_bytes),
+            "canonicalSha256": canonical_sha,
+            "rawPath": path, "sizeBytes": len(file_bytes),
+            "sourceToolVersion": source_tool_version,
+            "runId": self.run_id,
+            "capturedAt": datetime.datetime.now(datetime.timezone.utc)
+            .strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "evidenceOrigin": origin,
+            "evidenceClass": evidence_class or _default_evidence_class(origin),
+            "world": world,
+            "editorInstanceId": editor_instance_id,
+            "validationStatus": "valid",
         }
         self.records.append(rec)
         return rec
@@ -702,6 +753,17 @@ def run_full_diagnosis(mode, output_base, trace_path=None, trace_sha256=None,
 
     # 4. Frozen rule engine (real call) over the materialized evidence.
     build_evidence_artifacts(evidence, store.run_dir)
+    # Register the derived report artifacts the rule engine consumes, so a
+    # normal live run replays cleanly. They are DERIVED (class "report"),
+    # SHA-verified identically to raw evidence, but never conflated with it.
+    for _report_id, _report_name in (
+            ("shadow_report", "shadow_report.json"),
+            ("basepass_report", "basepass_report.json"),
+            ("performance_report", "performance_report.json")):
+        _p = os.path.join(store.run_dir, _report_name)
+        if os.path.isfile(_p):
+            store.register_file(_report_id, _p, None, origin="DERIVED_ANALYSIS",
+                                evidence_class="report")
     rule_trace = evaluate_rules_frozen(store.run_dir)
     evidence["rule_evaluation"] = rule_trace
     rec = store.register("rule_evaluation", rule_trace, None,

@@ -28,13 +28,15 @@ import os
 # ---------------------------------------------------------------------------
 
 CLASSIFICATION = (
-    "STRUCTURAL_RISK",         # scene structure fact (e.g. WPO+Masked caster)
-    "MEASURED_HIGH_COST",      # real GPU/Pass timing cost above budget fraction
-    "CANDIDATE_OBJECT",        # a candidate for object-level investigation (not proven)
-    "VERIFIED_OBJECT_MAPPING", # draw/resource proven to map to a specific object
-    "BOTTLENECK_HYPOTHESIS",   # conditional bottleneck (CPU/GPU binding)
-    "VERIFIED_ROOT_CAUSE",     # proven via controlled experiment (not achievable read-only)
-    "UNKNOWN",                 # missing evidence
+    "STRUCTURAL_RISK",          # scene structure fact (e.g. WPO+Masked caster)
+    "MEASURED_HIGH_COST",       # real GPU/Pass timing cost above budget fraction
+    "CANDIDATE_OBJECT",         # a candidate for object-level investigation (not proven)
+    "VERIFIED_OBJECT_MAPPING",  # draw/resource proven to map to a specific object
+    "MEASURED_OBJECT_DRAW_COST",# a measured per-draw GPU cost attributed to ONE object
+    "SHARED_COST",              # a draw/dispatch cost shared by MULTIPLE objects
+    "BOTTLENECK_HYPOTHESIS",    # conditional bottleneck (CPU/GPU binding)
+    "VERIFIED_ROOT_CAUSE",      # proven via controlled experiment (not achievable read-only)
+    "UNKNOWN",                  # missing evidence
 )
 
 

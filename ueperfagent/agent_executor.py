@@ -31,6 +31,7 @@ import performance_advisor as advisor
 import case_library as cl
 import renderdoc_forensics as rf
 import object_correlation as objcorr
+import object_cost_analysis as objcost
 
 import taagent_diagnostic_orchestrator as o
 
@@ -150,15 +151,25 @@ def execute_plan(plan, intent, mode="replay", evidence_dir=None, csv_path=None,
 
 
 def _next_steps_after_binding(binding):
-    """Evidence-driven tool selection after the CPU/GPU binding decision."""
+    """Evidence-driven tool selection after the CPU/GPU binding decision.
+
+    The inserted steps use toolId=None so _execute_step dispatches on stepId to
+    the dedicated _cpu_investigation / _gpu_investigation functions. This is the
+    ONLY path that reaches those functions (the stepId dispatch is gated on
+    tool is None), and it is what keeps the branches correct:
+      - CPU: derive the dominant thread from the ALREADY-CAPTURED CSV evidence
+        (never re-capture);
+      - GPU: prefer THIS run's latest gpu_pass_analysis evidence (never a stale
+        file-loaded pass_analysis).
+    """
     branch = (binding or {}).get("branch")
     if branch == "cpu":
-        return [{"stepId": "cpu_investigation", "toolId": "csv_timing",
+        return [{"stepId": "cpu_investigation", "toolId": None,
                  "depends": ["binding_decision"], "required": False,
                  "optional": True,
                  "decision": "CPU-bound: inspect GameThread/RenderThread (already in CSV evidence)"}]
     if branch == "gpu":
-        return [{"stepId": "gpu_investigation", "toolId": "renderdoc_drilldown",
+        return [{"stepId": "gpu_investigation", "toolId": None,
                  "depends": ["binding_decision"], "required": False,
                  "optional": True,
                  "decision": "GPU-bound: targeted RenderDoc drilldown on the top pass"}]
@@ -261,6 +272,21 @@ def _execute_step(step, intent, mode, evidence_dir, evidence, pass_analysis, csv
     if tool == "renderdoc_drilldown":
         return rf.build_drilldown_plan(pass_analysis)
 
+    if tool == "renderdoc_forensics":
+        # Live RenderDoc forensics EXECUTION: requires a capture path + the
+        # renderdoc-mcp exe. Produces real structured evidence (draw list + GPU
+        # Duration) but draw->object mapping stays UNKNOWN without draw naming.
+        capture = (intent.get("renderdocCapture")
+                   or (evidence.get("renderdoc_capture") or {}).get("path")
+                   or None)
+        if not capture or not os.path.isfile(capture):
+            raise RuntimeError("renderdoc_forensics requires a capture path")
+        import renderdoc_mcp_client as _rmc
+        import renderdoc_forensics_executor as _rfe
+        with _rmc.RenderDocMcpClient() as _client:
+            _client.call_tool("open_capture", {"path": capture})
+            return _rfe.execute_forensics(_client, capture, pass_analysis=pass_analysis)
+
     if tool == "find_object_mapping":
         if mode == "live":
             import unreal_mcp_bridge
@@ -269,8 +295,13 @@ def _execute_step(step, intent, mode, evidence_dir, evidence, pass_analysis, csv
                                           port=_cfg.MCP_PORT,
                                           url_path=_cfg.MCP_URL_PATH)
             try:
-                return b.call_tool("TAAgentTools.TAObjectAttributionToolset",
-                                   "GetPrimitiveComponentMapping", {})
+                r = b.call_tool("TAAgentTools.TAObjectAttributionToolset",
+                                "GetPrimitiveComponentMapping", {})
+                # The HTTP bridge wraps object returnValues; unwrap so the
+                # mapping dict (bSuccess/entries/...) is stored directly.
+                if isinstance(r, dict) and set(r.keys()) == {"returnValue"}:
+                    return r["returnValue"]
+                return r
             finally:
                 close = getattr(b, "close", None)
                 if callable(close):
@@ -356,11 +387,18 @@ def _build_report(evidence, intent, pass_analysis=None):
     binding = evidence.get("binding_decision") or {}
     rule = evidence.get("rule_evaluation") or {}
     cases = evidence.get("case_retrieval") or []
-    # Object attribution: structural mapping (find_object_mapping) + pass analysis.
+    # Object attribution: structural mapping (find_object_mapping) + optional pass
+    # analysis + optional RenderDoc draw evidence -> honest object-level cost
+    # classification. Runs even WITHOUT pass analysis (costs stay UNKNOWN then).
     object_attribution = None
     object_mapping = evidence.get("object_query")
-    if isinstance(object_mapping, dict) and pass_analysis is not None:
-        object_attribution = objcorr.build_object_report(pass_analysis, object_mapping)
+    if isinstance(object_mapping, dict):
+        forensics = evidence.get("renderdoc_forensics") or {}
+        draw_evidence = forensics.get("draws") if isinstance(forensics, dict) else None
+        object_attribution = objcost.build_object_cost_report(
+            pass_analysis, object_mapping,
+            draw_evidence=draw_evidence,
+            draw_object_associations=evidence.get("draw_object_associations"))
     return {
         "reportType": "agent_diagnostic_report",
         "query": intent.get("userGoal"),

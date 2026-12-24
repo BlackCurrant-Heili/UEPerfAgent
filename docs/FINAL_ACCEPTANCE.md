@@ -1,5 +1,8 @@
 # UEPerfAgent 独立发布 — 最终部署验收报告
 
+> **v1.1.0-alpha（2026-12-24）**：本报告为 v1.0.0-alpha 部署验收历史记录。v1.1.0-alpha 的新增能力（Draw 级 GPU 时序、网格级对象归因、C++ SchemaVersion=2、对象成本分类）验收详见 [docs/v1.1.0-alpha/final_acceptance.md](v1.1.0-alpha/final_acceptance.md) 与 [docs/v1.1.0-alpha/capability_matrix.md](v1.1.0-alpha/capability_matrix.md)。
+
+
 **日期：2026-12-20**
 **结论：空白项目现场验收 8/8 通过（live，非 0828 历史证据）；源码编译受引擎环境阻塞，如实标注。**
 

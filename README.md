@@ -13,6 +13,16 @@ the knowledge base is an evidence-driven rule table.
 > write paths. It never modifies your level, saves packages, or changes frozen
 > policy.
 
+### What's new in v1.1.0-alpha
+
+- **Draw-level GPU Duration** via renderdoc-mcp GPU counters (real per-draw replay timing).
+- **RenderDoc auto forensics** (`renderdoc_mcp_client` + `renderdoc_forensics_executor`).
+- **Mesh/material-level draw attribution** via the engine's existing `r.ShowMaterialDrawEvents` (no engine-core change).
+- **C++ object identity SchemaVersion=2** (`PrimitiveComponentId`, material override vs default, Section/LOD).
+- **Object cost classification** (Direct / Shared / Estimated / Unknown; never fabricates a unique attribution).
+
+See [docs/v1.1.0-alpha](docs/v1.1.0-alpha) for the object-attribution guide, timing/cost scopes, capability matrix, and acceptance report.
+
 ---
 
 ## 1. What's inside

@@ -10,6 +10,16 @@ UEPerfAgent 是一套**只读**的 Unreal Engine 性能诊断工具链 + 确定�
 > **仅只读。** 本发布**不含** Mutation / Rollback / 写入路径，绝不修改关卡、
 > 不 SavePackage、不修改冻结 Policy。
 
+### v1.1.0-alpha 新增
+
+- **Draw 级 GPU Duration**：renderdoc-mcp GPU 计数器获取逐 Draw 真实回放耗时。
+- **RenderDoc 自动取证**（`renderdoc_mcp_client` + `renderdoc_forensics_executor`）。
+- **网格/材质级绘制关联**：基于引擎既有 `r.ShowMaterialDrawEvents`（无需修改引擎核心）。
+- **C++ 对象身份 SchemaVersion=2**（`PrimitiveComponentId`、材质覆盖 vs 默认、Section/LOD）。
+- **对象成本分类**（Direct / Shared / Estimated / Unknown，不伪造唯一归属）。
+
+详见 [docs/v1.1.0-alpha](docs/v1.1.0-alpha)（对象归因指南、时序/成本口径、能力矩阵、验收报告）。
+
 ---
 
 ## 1. 组件

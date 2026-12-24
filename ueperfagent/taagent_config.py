@@ -46,6 +46,10 @@ UNREALINSIGHTS_EXE = _env("TAAGENT_UNREALINSIGHTS_EXE") \
 UE_ENGINE_ROOT = _env("TAAGENT_UE_ENGINE_ROOT") \
     or _config.get("ueEngineRoot") or None
 
+# ---- RenderDoc MCP stdio client exe ----
+RENDERDOC_MCP_EXE = _env("TAAGENT_RENDERDOC_MCP_EXE") \
+    or _config.get("renderdocMcpExe") or None
+
 # ---- Unreal MCP HTTP bridge ----
 MCP_BASE_URL = _env("TAAGENT_MCP_BASE_URL") \
     or _config.get("mcpBaseUrl") or "http://127.0.0.1"

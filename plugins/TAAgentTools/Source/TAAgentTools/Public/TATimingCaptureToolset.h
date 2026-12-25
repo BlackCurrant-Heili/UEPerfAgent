@@ -24,62 +24,62 @@ struct FTATimingCaptureSourceState
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int32 SchemaVersion = 1;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bSuccess = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString Message;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString SourceType;      // "csv_profiler" | "unreal_insights"
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString CaptureAttemptId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bGlobalActive = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bOwnedActive = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bPreexistingActive = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bAlreadyOwned = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bStartIssued = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bStopIssued = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bWritePending = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bWriteComplete = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString RequestedOutputPath;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString ActualOutputPath;  // engine-reported (machine fact)
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString OwnerAttemptId;    // "" = nobody owns
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bOwnedByThisAttempt = false;
 
     // Insights only; "" for CSV.
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString TraceChannels;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString ConnectionType;    // "File"/"Network"/"Relay"/"None"/"" (n/a)
 };
 
@@ -91,37 +91,37 @@ struct FTATimingCaptureStatus
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bSuccess = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString Message;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int32 SchemaVersion = 1;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString CaptureAttemptId;
 
     // Read from the engine's GFrameCounter (spec section 二十一);
     // never a self-accumulated fake counter. Stored as int64 (the only
     // blueprint-compatible wide integer); the cast from uint64 GFrameCounter
     // is exact for any real frame number (< 2^63).
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int64 EngineFrameNumber = 0;
 
     // CSV_PROFILER is the official engine compile capability guard
     // (spec section 三十). FTraceAuxiliary has no compile guard.
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bCsvCapabilityAvailable = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bInsightsCapabilityAvailable = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FTATimingCaptureSourceState Csv;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FTATimingCaptureSourceState Insights;
 };
 

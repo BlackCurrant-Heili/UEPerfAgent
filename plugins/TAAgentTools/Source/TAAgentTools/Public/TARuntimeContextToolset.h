@@ -11,13 +11,13 @@ struct FTARuntimeEngineIdentity
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     FString EngineVersion;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     FString ProjectName;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     FString Platform;
 };
 
@@ -28,7 +28,7 @@ struct FTARuntimeProjectIdentity
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     FString ProjectPath;
 };
 
@@ -42,13 +42,13 @@ struct FTARuntimeCameraState
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     TArray<float> Transform;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     float Fov = 0.f;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     float AspectRatio = 0.f;
 };
 
@@ -59,13 +59,13 @@ struct FTARuntimeViewportIdentity
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     int32 Width = 0;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     int32 Height = 0;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     FTARuntimeCameraState Camera;
 };
 
@@ -77,16 +77,16 @@ struct FTARuntimeExplicitCameraIdentity
     GENERATED_BODY()
 
     // 请求路径的原样回显（绝不替换成其它相机，spec section 七）。
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     FString CameraObjectPath;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     TArray<float> Transform;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     float Fov = 0.f;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     float AspectRatio = 0.f;
 };
 
@@ -96,25 +96,25 @@ struct FTARuntimeCaptureContext
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     bool bSuccess = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     FString Message;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     int32 SchemaVersion = 1;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     FTARuntimeEngineIdentity EngineIdentity;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     FTARuntimeProjectIdentity ProjectIdentity;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     FTARuntimeViewportIdentity ViewportIdentity;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Runtime")
     FTARuntimeExplicitCameraIdentity ExplicitCameraIdentity;
 };
 

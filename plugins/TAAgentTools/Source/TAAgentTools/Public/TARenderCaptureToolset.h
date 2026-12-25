@@ -67,37 +67,37 @@ struct FTARenderCaptureResult
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int32 SchemaVersion = 1;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bSuccess = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString Message;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString CaptureAttemptId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bCaptureIssued = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bCapturePending = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bCaptureComplete = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bOwnedByThisAttempt = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString OwnerAttemptId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString RequestedOutputPath;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString ActualOutputPath;
 
     /**
@@ -107,7 +107,7 @@ struct FTARenderCaptureResult
      * confirmed nor excluded. Reported instead of faking
      * "no preexisting capture".
      */
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bEngineGlobalCaptureActiveUnknown = true;
 };
 
@@ -117,46 +117,46 @@ struct FTARenderCaptureStatus
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int32 SchemaVersion = 1;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bSuccess = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString Message;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString CaptureAttemptId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bCaptureIssued = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bCapturePending = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bCaptureComplete = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bOwnedByThisAttempt = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString OwnerAttemptId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString RequestedOutputPath;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString ActualOutputPath;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bEngineGlobalCaptureActiveUnknown = true;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bExists = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int64 FileSizeBytes = 0;
 };
 

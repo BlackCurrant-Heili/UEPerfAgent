@@ -11,29 +11,29 @@ struct FTAViewportRenderState
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     bool bSuccess = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     FString Message;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     int32 SchemaVersion = 1;
 
     // 是否至少一个 perspective Level viewport 处于 Realtime。
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     bool bRealtime = false;
 
     // 是否至少一个 perspective Level viewport 可见。
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     bool bPerspectiveViewport = false;
 
     // Level viewport client 总数。
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     int32 LevelViewportCount = 0;
 
     // 当前 Editor world 的 package 名（"/Game/Levels/0828"）。
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     FString WorldPackageName;
 };
 
@@ -44,25 +44,25 @@ struct FTARealtimeSetResult
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     bool bSuccess = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     FString Message;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     int32 SchemaVersion = 1;
 
     // 切换前的 Realtime 状态（调用方据此恢复）。
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     bool bPreviousRealtime = false;
 
     // 切换后的 Realtime 状态（回读）。
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     bool bCurrentRealtime = false;
 
     // 本次切换实际影响到的 perspective viewport 数量。
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     int32 AffectedViewportCount = 0;
 };
 
@@ -73,29 +73,29 @@ struct FTAGpuProfilingCapabilities
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     bool bSuccess = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     FString Message;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     int32 SchemaVersion = 1;
 
     // CSV profiler 是否可用（引擎编译能力守卫 CSV_PROFILER）。
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     bool bCsvProfilerAvailable = false;
 
     // Unreal Insights trace 是否可用（FTraceAuxiliary）。
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     bool bTraceAvailable = false;
 
     // GPU timer 查询是否可用（RHI 支持）。
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     bool bGpuTimerQueryAvailable = false;
 
     // RenderDoc 插件是否加载。
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Profiling")
     bool bRenderDocPluginAvailable = false;
 };
 

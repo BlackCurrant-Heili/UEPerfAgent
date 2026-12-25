@@ -74,40 +74,40 @@ struct FTABenchmarkCaptureGuardBeginResult
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int32 SchemaVersion = 1;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bSuccess = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString Message;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString CaptureAttemptId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString BenchmarkDefinitionId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString CameraObjectPath;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString Status;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bOwnedByThisAttempt = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString OwnerAttemptId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString ReasonCode;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FTABenchmarkViewportState BoundViewportState;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bFrameMonitorAttached = false;
 };
 
@@ -121,52 +121,52 @@ struct FTABenchmarkCaptureGuardStatus
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int32 SchemaVersion = 1;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bSuccess = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString Message;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString CaptureAttemptId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString BenchmarkDefinitionId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString CameraObjectPath;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString Status;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bOwnedByThisAttempt = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString OwnerAttemptId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FTABenchmarkViewportState BoundViewportState;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FTABenchmarkViewportState CurrentViewportState;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int64 FrameSampleCount = 0;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int64 FirstObservedEngineFrame = 0;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int64 LastObservedEngineFrame = 0;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bDriftObserved = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString DriftReasonCode;
 };
 
@@ -181,55 +181,55 @@ struct FTABenchmarkCaptureGuardEndResult
 {
     GENERATED_BODY()
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int32 SchemaVersion = 1;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bSuccess = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString Message;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString CaptureAttemptId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString BenchmarkDefinitionId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString CameraObjectPath;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString Status;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString ReasonCode;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bEnded = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bOwnedByThisAttempt = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString OwnerAttemptId;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FTABenchmarkViewportState BoundViewportState;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int64 FrameSampleCount = 0;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int64 FirstObservedEngineFrame = 0;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     int64 LastObservedEngineFrame = 0;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     bool bDriftObserved = false;
 
-    UPROPERTY(BlueprintReadOnly)
+    UPROPERTY(BlueprintReadOnly, Category="UEPerfAgent|Capture")
     FString DriftReasonCode;
 };
 

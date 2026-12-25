@@ -47,15 +47,22 @@ if ($py) {
     Check "Python >= 3.10" $false "python not on PATH"
 }
 
-# ---- Engine / UnrealInsights ----
+# ---- Engine / UnrealInsights / version ----
 $engine = $EnginePath
 if (-not $engine) { $engine = $env:TAAGENT_UE_ENGINE_ROOT }
 $insights = ""
+$engineVersion = ""
 if ($engine) {
     $insights = Join-Path $engine "Engine\Binaries\Win64\UnrealInsights.exe"
+    $buildVer = Join-Path $engine "Engine\Build\Build.version"
+    if (Test-Path $buildVer) {
+        $bv = Get-Content $buildVer -Raw | ConvertFrom-Json
+        $engineVersion = ("{0}.{1}.{2}" -f $bv.MajorVersion, $bv.MinorVersion, $bv.PatchVersion)
+    }
 }
 $hasInsights = ($insights -ne "") -and (Test-Path $insights)
 Check "UnrealInsights.exe" $hasInsights $insights
+Check "Engine version (5.8.1 verified)" ($engineVersion -eq "5.8.1") ($engineVersion + " (only 5.8.1 is verified)")
 
 # ---- TAAgentTools plugin ----
 $plugin = Join-Path $ProjectPath "plugins\TAAgentTools\TAAgentTools.uplugin"
@@ -75,6 +82,21 @@ Check "Unreal MCP server (:8000)" $mcpAlive "http://127.0.0.1:8000/mcp"
 # ---- Compile toolchain ----
 $dotnet = Get-Command dotnet -ErrorAction SilentlyContinue
 Check "dotnet (UnrealBuildTool)" ($null -ne $dotnet) ($dotnet.Source)
+
+# ---- Optional renderdoc-mcp (Draw-level GPU timing / forensics) ----
+$rdExe = $env:TAAGENT_RENDERDOC_MCP_EXE
+if (-not $rdExe) {
+    $cfgPath = Join-Path $ProjectPath "ueperfagent\taagent_config.json"
+    if (Test-Path $cfgPath) {
+        try { $rdExe = (Get-Content $cfgPath -Raw | ConvertFrom-Json).renderdocMcpExe } catch {}
+    }
+}
+$rdAvailable = ($rdExe -ne "") -and (Test-Path $rdExe)
+if ($rdAvailable) {
+    Write-Host ("[INFO] renderdoc-mcp detected ({0}) - Draw-level GPU timing / forensics enabled" -f $rdExe)
+} else {
+    Write-Host "[INFO] renderdoc-mcp not detected - Draw-level GPU timing / forensics unavailable (pass-level diagnosis still works)"
+}
 
 # Visual Studio (for C++ plugin compilation) via vswhere
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"

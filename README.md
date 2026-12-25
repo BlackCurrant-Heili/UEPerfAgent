@@ -32,7 +32,7 @@ See [docs/v1.1.0-alpha](docs/v1.1.0-alpha) for the object-attribution guide, tim
 | UE plugin | `plugins/TAAgentTools` | Read-only toolsets: scene render, timing capture, benchmark camera, profiling, object attribution, runtime context |
 | Python toolchain | `ueperfagent` | MCP HTTP bridge, orchestrator, providers, frozen rule engine, knowledge base, agent |
 | MCP client template | `mcp/mcp_config_template.json` | Client config for the Unreal MCP + RenderDoc MCP servers |
-| Config | `config/taagent_config.json` | Default paths (engine root, MCP, output) |
+| Config | `configs/taagent_config.json` | Default paths (engine root, MCP, output) |
 | Scripts | `install.ps1`, `check_environment.ps1` | Install + environment check |
 
 ## 2. Prerequisites
@@ -59,7 +59,9 @@ See [docs/v1.1.0-alpha](docs/v1.1.0-alpha) for the object-attribution guide, tim
 
 ```powershell
 cd UEPerfAgent
-.\install.ps1 -ProjectPath "G:\MyProjects\MyGame" -EnginePath "F:\UE_5.5"
+.\install.ps1 -ProjectPath "G:\MyProjects\MyGame"
+# Engine is auto-detected (registry / common paths); override with:
+#   .\install.ps1 -ProjectPath "..." -EnginePath "D:\Epic Games\UE_5.8"
 ```
 
 This copies `plugins/TAAgentTools` → `<Project>/plugins/TAAgentTools` and
@@ -93,7 +95,7 @@ A combined template is at `mcp/mcp_config_template.json`.
 ## 5. Check the environment
 
 ```powershell
-.\check_environment.ps1 -ProjectPath "G:\MyProjects\MyGame" -EnginePath "F:\UE_5.5"
+.\check_environment.ps1 -ProjectPath "G:\MyProjects\MyGame"
 ```
 
 ## 6. Usage
@@ -148,8 +150,11 @@ you must install/verify yourself:
 
 ## 9. Known limitations
 
-- **Object-level GPU attribution is UNKNOWN**: the toolset produces *structural*
-  (pass/class-level) candidates, not verified per-object GPU attribution.
+- **Object-level GPU attribution is mesh-level**: via the engine's existing
+  `r.ShowMaterialDrawEvents`, the toolset maps draws to objects at the *mesh +
+  material* level (Direct / Shared / Unknown). **Unique per-component attribution
+  (distinguishing actors that share a mesh) is NOT implemented** — shared meshes
+  are reported SHARED/UNKNOWN, never forced to a single actor.
 - **Measured GPU bottleneck is not auto-verified** without a controlled A/B
   experiment.
 - **Read-only boundary**: the UEPerfAgent *Python toolchain* is read-only (no

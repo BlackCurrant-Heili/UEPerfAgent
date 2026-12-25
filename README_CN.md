@@ -29,7 +29,7 @@ UEPerfAgent 是一套**只读**的 Unreal Engine 性能诊断工具链 + 确定�
 | UE 插件 | `plugins/TAAgentTools` | 只读工具集：场景渲染、时序采集、基准相机、Profiling、对象归属、运行时上下文 |
 | Python 工具链 | `ueperfagent` | MCP HTTP 桥、编排器、Provider、冻结规则引擎、知识库、Agent |
 | MCP 客户端模板 | `mcp/mcp_config_template.json` | Unreal MCP + RenderDoc MCP 客户端配置 |
-| 配置 | `config/taagent_config.json` | 默认路径（引擎根、MCP、输出） |
+| 配置 | `configs/taagent_config.json` | 默认路径（引擎根、MCP、输出） |
 | 脚本 | `install.ps1`、`check_environment.ps1` | 安装 + 环境检查 |
 
 ## 2. 前置环境
@@ -50,7 +50,9 @@ UEPerfAgent 是一套**只读**的 Unreal Engine 性能诊断工具链 + 确定�
 
 ```powershell
 cd UEPerfAgent
-.\install.ps1 -ProjectPath "G:\MyProjects\MyGame" -EnginePath "F:\UE_5.5"
+.\install.ps1 -ProjectPath "G:\MyProjects\MyGame"
+# 引擎自动检测（注册表/常见路径）；可显式指定：
+#   .\install.ps1 -ProjectPath "..." -EnginePath "D:\Epic Games\UE_5.8"
 ```
 
 安装会：复制 `plugins/TAAgentTools` → `<Project>/plugins/TAAgentTools`、复制
@@ -80,7 +82,7 @@ cd UEPerfAgent
 ## 5. 环境检查
 
 ```powershell
-.\check_environment.ps1 -ProjectPath "G:\MyProjects\MyGame" -EnginePath "F:\UE_5.5"
+.\check_environment.ps1 -ProjectPath "G:\MyProjects\MyGame"
 ```
 
 ## 6. 使用
@@ -129,8 +131,10 @@ UEPerfAgent 按现状提供，用于性能诊断。需你自行安装/核验的�
 
 ## 9. 已知限制
 
-- **对象级 GPU 归因 UNKNOWN**：工具产出的是*结构级*（Pass/类级）候选，不是已验证
-  的逐对象 GPU 归因。
+- **对象级 GPU 归因为网格级**：基于引擎既有 `r.ShowMaterialDrawEvents`，工具在
+  *网格+材质* 层将 Draw 关联到对象（Direct / Shared / Unknown）。**唯一组件级归因
+  （区分共享网格的多个 Actor）未实现**——共享网格如实报告 SHARED/UNKNOWN，不强行
+  归属到单个 Actor。
 - **GPU 瓶颈不自动验证**（需受控 A/B 实验）。
 - **只读边界**：UEPerfAgent 的 *Python 工具链*是只读的（无 Mutation/Rollback/SavePackage），
   **但这不代表 Unreal MCP Server 整体只读**——安装后编辑器 MCP 端点暴露完整工具集注册表

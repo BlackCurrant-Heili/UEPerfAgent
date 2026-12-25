@@ -1,5 +1,23 @@
 # UEPerfAgent Release Notes
 
+## v1.2.0-alpha — Easy Installation & Deployment
+
+主要变更（降低安装与使用门槛，无新诊断功能）：
+
+1. **官方引擎适配**：仅支持 UE 5.8.1（官方安装版已通过真实验证，Changelist 56057345 / CompatibleChangelist 55116800）。
+2. **预编译插件包**：`UEPerfAgent-v1.2.0-alpha-UE5.8.1-Win64.zip`（BuildId 55116800），普通用户免编译插件（免 VS 全链路未独立验证）。
+3. **安装流程优化**：`install.ps1`（引擎自动检测、备份不删除、失败回滚）、`uninstall.ps1`、`check_environment.ps1`（引擎版本 + renderdoc 检测）。
+4. **Category 元数据修复**：1037 处 `UPROPERTY` 补齐 `Category`，解决 BuildPlugin 的 UHT Engine-module 检查。
+
+**明确说明**：
+
+- 官方 UE 5.8.1 已通过真实验证；后续 UE 版本尚未验证，不保证直接兼容。
+- 预编译插件已验证 BuildId 55116800；**完全无 VS 环境尚未独立验证**。
+- 官方安装版不需要完整引擎源码或 Restricted/NotForLicensees 内容。
+- 源码安装需要 C++ 工具链（VS 2022）。
+- 唯一组件级对象归因仍未实现（共享 Mesh 报告 SHARED/UNKNOWN）。
+- 公开版仅提供只读性能诊断能力。
+
 ## v1.1.0-alpha — Draw-Level GPU Profiling & Mesh-Level Attribution
 
 主要新增：

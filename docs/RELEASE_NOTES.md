@@ -1,5 +1,15 @@
 # UEPerfAgent Release Notes
 
+## v1.2.1-alpha — Deployment Reliability Patch
+
+部署脚本与文档缺陷修复（无新功能）：
+
+1. **安装异常处理与回滚**：安装失败时先执行受控恢复（区分本次新建文件与用户已有文件、恢复失败明确报告），再输出错误；不再因 `Write-Error` 提前终止回滚。
+2. **区分源码/预编译安装模式**：`install.ps1` / `check_environment.ps1` 增加 `-Mode source|precompiled|auto`；预编译模式不检查 VS/dotnet。
+3. **引擎自动检测优先匹配 EngineAssociation**：检测优先级 = 目标 .uproject 的 EngineAssociation > 环境变量 > 注册表 > 常见路径。
+4. **预编译 BuildId 严格匹配门禁**：预编译插件的 `UnrealEditor.modules` BuildId 必须匹配目标引擎 CompatibleChangelist，否则拒绝安装。
+5. **统一配置来源**：`check_environment.ps1` 读取项目 `taagent_config.json`（MCP 端口/URL/引擎/Insights/renderdoc），移除端口 8000 硬编码，并做真实 MCP 工具调用核实目标项目。
+
 ## v1.2.0-alpha — Easy Installation & Deployment
 
 主要变更（降低安装与使用门槛，无新诊断功能）：

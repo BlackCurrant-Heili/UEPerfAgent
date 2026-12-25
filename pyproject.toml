@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ueperfagent"
-version = "1.2.0a0"
+version = "1.2.1a0"
 description = "An MCP-powered AI agent for Unreal Engine performance profiling, rendering diagnostics, bottleneck investigation, and optimization recommendations."
 readme = "README.md"
 requires-python = ">=3.10"

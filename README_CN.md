@@ -48,19 +48,26 @@ UEPerfAgent 是一套**只读**的 Unreal Engine 性能诊断工具链 + 确定�
 
 ## 3. 安装
 
+两种安装模式（自动检测，或用 `-Mode` 指定）：
+
 ```powershell
+# 源码安装（需 C++ 工具链：VS 2022 + Windows SDK + .NET）
 cd UEPerfAgent
 .\install.ps1 -ProjectPath "G:\MyProjects\MyGame"
-# 引擎自动检测（注册表/常见路径）；可显式指定：
+
+# 预编译安装（免编译；BuildId 会与目标引擎校验）
+.\install.ps1 -ProjectPath "G:\MyProjects\MyGame" -Mode precompiled
+# 引擎自动检测（EngineAssociation > 环境变量 > 注册表 > 常见路径）；可显式指定：
 #   .\install.ps1 -ProjectPath "..." -EnginePath "D:\Epic Games\UE_5.8"
 ```
 
 安装会：复制 `plugins/TAAgentTools` → `<Project>/plugins/TAAgentTools`、复制
 `ueperfagent` → `<Project>/ueperfagent`、在 `<Project>.uproject` 启用所需引擎
-插件、并写入含引擎路径的 `taagent_config.json`。
+插件、并写入含引擎路径的 `taagent_config.json`。已有文件**备份**（不删除），
+安装失败自动恢复。
 
-然后**用 Unreal 编辑器打开项目**——首次打开会编译插件，并在
-`http://127.0.0.1:8000/mcp` 启动 MCP HTTP 服务。诊断期间保持编辑器打开。
+然后**用 Unreal 编辑器打开项目**——源码模式会编译插件；预编译模式直接加载
+DLL。编辑器在 `http://127.0.0.1:8000/mcp` 启动 MCP HTTP 服务。诊断期间保持编辑器打开。
 
 ## 4. MCP 服务配置
 
@@ -139,5 +146,6 @@ UEPerfAgent 按现状提供，用于性能诊断。需你自行安装/核验的�
 - **只读边界**：UEPerfAgent 的 *Python 工具链*是只读的（无 Mutation/Rollback/SavePackage），
   **但这不代表 Unreal MCP Server 整体只读**——安装后编辑器 MCP 端点暴露完整工具集注册表
   （含可写的 `editor_toolset.*`）。只读保证仅适用于 Python Agent 自身的调用白名单。
-- **引擎检测**：**无自动引擎检测**——引擎路径须经 `install.ps1 -EnginePath` 或
-  `TAAGENT_UE_ENGINE_ROOT` 环境变量显式提供。
+- **引擎检测**：`install.ps1` 自动检测引擎（优先级：目标 `.uproject` EngineAssociation
+  > `TAAGENT_UE_ENGINE_ROOT` > 注册表 > 常见路径），并可用 `-EnginePath` 覆盖。**预编译**
+  安装要求插件 BuildId 匹配目标引擎 CompatibleChangelist。

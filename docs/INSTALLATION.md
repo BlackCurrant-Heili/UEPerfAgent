@@ -15,22 +15,26 @@ UEPerfAgent 安装指南。目标：让普通用户无需了解引擎内部细�
 
 ## 安装方式
 
+`install.ps1` 支持 `-Mode source|precompiled|auto`（默认 auto 自动检测）。
+
 ### 方式 A：源码安装（Git Clone + install.ps1）
 
 ```powershell
 git clone https://github.com/BlackCurrant-Heili/UEPerfAgent.git
 cd UEPerfAgent
-.\install.ps1 -ProjectPath "G:\MyProjects\MyGame"
+.\install.ps1 -ProjectPath "G:\MyProjects\MyGame" -Mode source
 ```
 
-`install.ps1` 自动检测引擎（注册表 → 常见路径），也可 `-EnginePath` 显式指定。
+需 C++ 工具链（VS 2022 + Windows SDK + .NET）。引擎自动检测
+（EngineAssociation > 环境变量 > 注册表 > 常见路径），也可 `-EnginePath` 指定。
 
 ### 方式 B：预编译包（GitHub Release ZIP）
 
 1. 下载 `UEPerfAgent-v1.2.0-alpha-UE5.8.1-Win64.zip`。
 2. 解压。
-3. 运行 `install.ps1 -ProjectPath "G:\MyProjects\MyGame"`。
-4. 打开编辑器（预编译 DLL 直接加载，无需编译）。
+3. 运行 `install.ps1 -ProjectPath "G:\MyProjects\MyGame" -Mode precompiled`。
+4. 打开编辑器（预编译 DLL 直接加载，无需编译；插件 BuildId 会与引擎校验，
+   不匹配则拒绝安装）。
 
 ## 安装行为（安全）
 

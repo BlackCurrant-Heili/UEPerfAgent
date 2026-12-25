@@ -57,21 +57,27 @@ See [docs/v1.1.0-alpha](docs/v1.1.0-alpha) for the object-attribution guide, tim
 
 ## 3. Install
 
+Two install modes (auto-detected, or choose with `-Mode`):
+
 ```powershell
+# Source install (needs C++ toolchain: VS 2022 + Windows SDK + .NET)
 cd UEPerfAgent
 .\install.ps1 -ProjectPath "G:\MyProjects\MyGame"
-# Engine is auto-detected (registry / common paths); override with:
-#   .\install.ps1 -ProjectPath "..." -EnginePath "D:\Epic Games\UE_5.8"
+
+# Precompiled install (no compile; BuildId is checked against the engine)
+.\install.ps1 -ProjectPath "G:\MyProjects\MyGame" -Mode precompiled
+# Engine is auto-detected (EngineAssociation > env > registry > common paths);
+# override with:  .\install.ps1 -ProjectPath "..." -EnginePath "D:\Epic Games\UE_5.8"
 ```
 
-This copies `plugins/TAAgentTools` → `<Project>/plugins/TAAgentTools` and
-`ueperfagent` → `<Project>/ueperfagent`, enables the required engine
-plugins in `<Project>.uproject`, and writes a project-local
-`taagent_config.json` with your engine path.
+The install copies `plugins/TAAgentTools` → `<Project>/plugins/TAAgentTools` and
+`ueperfagent` → `<Project>/ueperfagent`, enables the required engine plugins,
+and writes a project-local `taagent_config.json`. Existing files are **backed up**
+(never deleted); a failed install restores them.
 
-Then **open the project in the Unreal Editor** — the first open compiles the
-plugin and starts the MCP HTTP server on `http://127.0.0.1:8000/mcp`. Keep the
-editor open while you run diagnoses.
+Then **open the project in the Unreal Editor** — source mode compiles the plugin;
+precompiled mode loads the DLL directly. The editor hosts the MCP HTTP server on
+`http://127.0.0.1:8000/mcp`. Keep the editor open while you run diagnoses.
 
 ## 4. MCP server configuration
 
@@ -163,9 +169,11 @@ you must install/verify yourself:
   toolset registry (including writable `editor_toolset.*` tools). The read-only
   guarantee applies to the Python agent's own call whitelist, not to the MCP
   server's entire toolset surface.
-- **Engine detection**: there is **no automatic engine detection** — the engine
-  path must be provided via `install.ps1 -EnginePath` or the
-  `TAAGENT_UE_ENGINE_ROOT` environment variable.
+- **Engine detection**: `install.ps1` auto-detects the engine (priority:
+  target `.uproject` EngineAssociation > `TAAGENT_UE_ENGINE_ROOT` > registry >
+  common paths) and allows `-EnginePath` to override. A **precompiled** install
+  is gated on the plugin BuildId matching the target engine's
+  CompatibleChangelist.
 
 See `Saved/UEPerfAgent`-style acceptance docs in the source repo for the full
 acceptance matrix.
